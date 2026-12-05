@@ -16,13 +16,16 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 
 ## Exercițiul 1 · Testare funcțională
 
+Date de intrare: n
+Date de ieșire: `Numarul nu este valid` / `DA` / `NU`
+
 ### 1a · [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
 
 #### Clasele intrărilor
 
-- **N₁** = {n ∈ ℤ | 1000 ≤ n ≤ 99999} · numere valide.
-- **N₂** = {n ∈ ℤ | n < 1000} · numere sub limita inferioară.
-- **N₃** = {n ∈ ℤ | n > 99999} · numere peste limita superioară.
+- **N₁** = {n ∈ ℤ | 1000 ≤ n ≤ 99999}, numere valide
+- **N₂** = {n ∈ ℤ | n < 1000}, numere sub limita inferioară
+- **N₃** = {n ∈ ℤ | n > 99999}, numere peste limita superioară
 
 #### Clasele ieșirilor
 
