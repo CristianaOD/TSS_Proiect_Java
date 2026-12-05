@@ -38,7 +38,8 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 
 #### Clasele de echivalență finale
 
-Partiționarea în clase de echivalență grupează intrările pentru care se aplică aceeași regulă și se așteaptă aceeași ieșire. Alegem câte un reprezentant din fiecare clasă. Separăm N₂ și N₃ deoarece încalcă limite diferite, chiar dacă produc același mesaj.
+Partiționarea în clase de echivalență grupează intrările pentru care se aplică aceeași regulă și se așteaptă aceeași ieșire. Separăm N₂ și N₃ deoarece încalcă limite diferite, chiar dacă produc același mesaj.
+**?** Alegem câte un reprezentant din fiecare clasă.
 
 - **C₁** = {n ∈ N₁ | ieșirea este I₁}. Suma este 25 sau 36. Alegem n = 1789.
 - **C₂** = {n ∈ N₁ | ieșirea este I₂}. Suma nu este nici 25, nici 36. Alegem n = 1233.
@@ -57,17 +58,6 @@ Partiționarea în clase de echivalență grupează intrările pentru care se ap
 **Exemplu cu ieșirea DA.** Pentru 1789, suma este 1 + 7 + 8 + 9 = 25 = 5². Pragul de 25 este inclus.
 
 **Exemplu cu ieșirea NU.** Pentru 1233, suma este 1 + 2 + 3 + 3 = 9 = 3². Deși este pătrat perfect, suma este sub pragul de 25.
-
-#### Alte exemple de încadrare
-
-Aceste exemple ilustrează clasele și sunt în afara setului JUnit măsurat. Atât 5413, cât și 8200 aparțin clasei C₂, deoarece sumele lor sunt sub 25.
-
-| n | S | Clasă | Ieșire așteptată |
-|---:|---:|---|---|
-| 5413 | 13 | C₂ | NU |
-| 8200 | 10 | C₂ | NU |
-| 29 | – | C₃ | Numarul nu este valid |
-| 1234567 | – | C₄ | Numarul nu este valid |
 
 ### 1b · [Analiza valorilor de frontieră](src/test/java/tss/ValoriFrontieraTest.java)
 
