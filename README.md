@@ -234,7 +234,48 @@ Să se construiască graful orientat al programului, să se calculeze complexita
 
 ### 3a · De la program la graf
 
-Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea posibilă de execuție. Fiecare expresie cu `&&` este reprezentată printr-o singură decizie. Tabelul leagă pașii din desen de [sursa Java](src/main/java/tss/PatratPerfect.java).
+Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea posibilă de execuție. Fiecare expresie cu `&&` este reprezentată printr-o singură decizie. În codul de mai jos, numerele din comentariile din stânga identifică pașii din graf. Coloana „Linii Java” din tabel indică pozițiile din fișierul sursă, folosite și în rapoartele JaCoCo de la exercițiul 2.
+
+#### Codul Java cu pașii numerotați
+
+```java
+           package tss;
+
+           public class PatratPerfect {
+/*  1   */     static Boolean isPatratPerfect(Integer n) {
+/*  2   */         Integer gasit = 0;
+/* 3, 6 */         for (int i = 1; i * i <= n; i++) {
+/*  4   */             if (i * i == n) {
+/*  5   */                 gasit++;
+                       }
+                   }
+/*  7   */         if (gasit == 1 && n >= 25)
+/*  8   */             return true;
+/*  9   */         else return false;
+               }
+
+/*  10  */     public static String calculeaza(Integer n) {
+/*  11  */         if (n >= 1000 && n <= 99999) {
+/*  12  */             Integer nr = n, sum = 0;
+/*  13  */             int c;
+/*  14  */             while (nr > 0) {
+/*  15  */                 c = nr % 10;
+/*  16  */                 nr = nr / 10;
+/*  17  */                 sum = sum + c;
+                       }
+/*  18  */             if (isPatratPerfect(sum))
+/*  19  */                 return "DA";
+/*  20  */             else return "NU";
+                   } else {
+/*  21  */             return "Numarul nu este valid";
+                   }
+/*  22  */     }
+           }
+```
+
+În bucla `for`, inițializăm `i = 1` o singură dată. La pasul **3** verificăm condiția `i * i <= n`. După executarea corpului buclei, la pasul **6** incrementăm `i` și revenim la pasul **3**. De aceea, pe aceeași linie de cod apar două numere.
+
+#### Corespondența dintre cod și graf
 
 | Pași | Linii Java | Operații în ordinea numerotării |
 |---|---|---|
@@ -247,9 +288,9 @@ Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea 
 | 18–20 | 32–34 | Testăm rezultatul apelului și întoarcem DA (19) sau NU (20). |
 | 21–22 | 36, 38 | Mesaj pentru intrare invalidă (21) și ieșire comună (22). |
 
-![Graful numerotat pe două coloane](docs/graf-laborator.svg)
+#### Graful orientat
 
-[Imagine PNG](docs/graf-laborator.png) · [Desen vectorial editabil](docs/graf-laborator.svg)
+![Graful numerotat pe două coloane](docs/graf-laborator.png)
 
 Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))` de la linia 32. Citim aceeași etichetă în două momente.
 
