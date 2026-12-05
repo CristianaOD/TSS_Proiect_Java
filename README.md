@@ -405,6 +405,14 @@ Să se genereze automat mutanți cu două instrumente, să se calculeze scoruril
 
 Pornim în ambele cazuri de la clasa originală. Păstrăm testele și rezultatele așteptate. Comparăm cele 12 cazuri de la exercițiul 1 cu cele 5 cazuri MC/DC de la exercițiul 4. Analizăm și fiecare set funcțional separat.
 
+### Rapoartele exercițiului 7
+
+- [Raport PIT](docs/mutatii/pit.md) cu scorurile și rezultatele pentru fiecare dintre cei 24 de mutanți.
+- [Raport Major](docs/mutatii/major.md) cu scorurile brute și ajustate și rezultatele pentru fiecare dintre cei 52 de mutanți.
+- [Arhiva rapoartelor originale](docs/mutatii/rapoarte.zip) cu paginile HTML și fișierele XML pentru cele cinci profiluri PIT, matricea CSV și jurnalul Major.
+
+Primele două documente se citesc direct pe GitHub. Pentru varianta interactivă PIT, descarcă arhiva cu **Download raw file**, extrage tot conținutul și deschide `PIT/functionala/index.html` sau `PIT/mcdc/index.html`. Fișierele Major sunt în folderul `Major` din arhivă. Documentele reflectă rulările descrise mai jos și nu se actualizează automat.
+
 ### 7a · PIT
 
 PIT 1.18.2 generează mutanți pentru clasa `tss.PatratPerfect`. Comanda dezactivează JaCoCo pe durata mutațiilor pentru a păstra măsurătorile de acoperire ale programului original.
