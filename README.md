@@ -89,6 +89,14 @@ Pentru 9999 verificăm al doilea pătrat acceptat, 36. Pentru 1899, suma depăș
 
 Să se măsoare separat acoperirea obținută de fiecare set de la exercițiul 1 și să se compare rezultatele.
 
+### Rapoartele JaCoCo
+
+[Clase de echivalență](docs/jacoco/echivalenta.md) · [Valori de frontieră](docs/jacoco/frontiera.md) · [Graf cauză–efect](docs/jacoco/cauza-efect.md) · [MC/DC](docs/jacoco/mcdc.md)
+
+Aceste rapoarte se citesc direct pe GitHub. Pentru paginile interactive, deschide [arhiva HTML](docs/jacoco/rapoarte.zip), apasă **Download raw file**, extrage întreaga arhivă și deschide fișierul `index.html` din profilul dorit. Identificatorii sesiunilor locale sunt înlocuiți cu numele profilurilor.
+
+După modificarea sursei sau a testelor, rulează cele trei comenzi de mai jos și `mvn -Pmcdc verify`, apoi `python tools/exporta-jacoco.py` pentru a actualiza copiile publicate. Rapoartele locale sunt în `target/site/jacoco/<profil>/index.html`.
+
 ### Rularea și măsurarea
 
 Rulăm fiecare set funcțional separat pentru a măsura contribuția lui. Fiecare profil scrie propriul fișier de execuție și propriul raport.
@@ -123,7 +131,7 @@ Fiecare metodă are 8 ramuri în JaCoCo. Patru corespund celor două condiții d
 
 Cele două intrări valide au sumele 25 și 9. Ambele sunt pătrate perfecte, așa că lipsește rezultatul fals al condiției `gasit == 1`. Lipsește C3 = 0.
 
-[Raport JaCoCo](target/site/jacoco/echivalenta/index.html) · Ramuri în `calculeaza` **8/8**, în `isPatratPerfect` **7/8**.
+[Raport JaCoCo](docs/jacoco/echivalenta.md) · Ramuri în `calculeaza` **8/8**, în `isPatratPerfect` **7/8**.
 
 ### 2b · Valori de frontieră
 
@@ -137,7 +145,7 @@ Cele două intrări valide au sumele 25 și 9. Ambele sunt pătrate perfecte, a�
 
 Intrările 999 și 100000 sunt respinse la verificarea unor limite diferite. Intrările valide cu sumele 1, 45 și 25 acoperă toate ramurile din verificarea proprietății. Toate cele patru condiții iau ambele valori.
 
-[Raport JaCoCo](target/site/jacoco/frontiera/index.html) · Ramuri în `calculeaza` **8/8**, în `isPatratPerfect` **8/8**.
+[Raport JaCoCo](docs/jacoco/frontiera.md) · Ramuri în `calculeaza` **8/8**, în `isPatratPerfect` **8/8**.
 
 ### 2c · Graf cauză–efect
 
@@ -149,7 +157,7 @@ Intrările 999 și 100000 sunt respinse la verificarea unor limite diferite. Int
 
 Intrarea invalidă 43 oprește verificarea la limita inferioară. Setul nu testează nici respingerea unei valori peste limita superioară, nici un pătrat perfect sub prag. Lipsesc C2 = 0 și C4 = 0.
 
-[Raport JaCoCo](target/site/jacoco/cauza-efect/index.html) · Ramuri în `calculeaza` **7/8**, în `isPatratPerfect` **7/8**.
+[Raport JaCoCo](docs/jacoco/cauza-efect.md) · Ramuri în `calculeaza` **7/8**, în `isPatratPerfect` **7/8**.
 
 ### Compararea rezultatelor pentru clasa PatratPerfect
 
@@ -304,7 +312,7 @@ Pentru fiecare dintre cele patru decizii simple din cod, condiția determină si
 
 **Cinci intrări sunt suficiente și necesare.** D1 cere două intrări invalide distincte, una de fiecare parte a intervalului. D2 cere trei combinații distincte și se evaluează o singură dată pentru fiecare intrare validă. T3 servește drept caz adevărat pentru ambele decizii. Setul acoperă și intrarea și ieșirea din ambele metode.
 
-Rulăm separat [McdcTest.java](src/test/java/tss/McdcTest.java) cu `mvn -Pmcdc verify`. JUnit verifică ieșirile, iar [JaCoCo](target/site/jacoco/mcdc/index.html) raportează acoperirea ramurilor. Demonstrația MC/DC se bazează pe perechile de mai sus și pe verificarea deciziilor simple.
+Rulăm separat [McdcTest.java](src/test/java/tss/McdcTest.java) cu `mvn -Pmcdc verify`. JUnit verifică ieșirile, iar [JaCoCo](docs/jacoco/mcdc.md) raportează acoperirea ramurilor. Demonstrația MC/DC se bazează pe perechile de mai sus și pe verificarea deciziilor simple.
 
 ## Exercițiul 5 · Mutant echivalent de ordinul 1
 
