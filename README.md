@@ -2,7 +2,7 @@
 
 ## Cerința programului
 
-Se dă un număr întreg `n`, cuprins între 1000 și 99999 inclusiv. Să se verifice dacă suma cifrelor lui `n` este un pătrat perfect de cel puțin 25.
+Se dă un număr întreg `n`, cuprins între 1000 și 99999 inclusiv. Să se verifice dacă suma cifrelor lui `n` este un pătrat perfect mai mare sau egal cu 25.
 
 Programul va întoarce un `String` astfel:
 
@@ -10,11 +10,15 @@ Programul va întoarce un `String` astfel:
 - Dacă 1000 ≤ n ≤ 99999 și suma respectă cerința, întoarce `DA`.
 - Pentru orice alt număr din interval, întoarce `NU`.
 
-Metoda Java [PatratPerfect.calculeaza(Integer n)](src/main/java/tss/PatratPerfect.java) primește un argument diferit de `null`.
+Presupunem că argumentul metodei Java [PatratPerfect.calculeaza(Integer n)](src/main/java/tss/PatratPerfect.java) este diferit de `null`.
 
 Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25, 6² = 36 și 7² = 49 > 45, singurele sume acceptate sunt **25 și 36**.
 
 ## Exercițiul 1 · Testare funcțională
+
+**Date de intrare** — numărul întreg `n`.
+
+**Date de ieșire** — `Numarul nu este valid`, `DA` sau `NU`.
 
 În testarea funcțională alegem intrările și stabilim ieșirile așteptate pornind de la cerința programului. Folosim trei tehnici pentru a construi seturile de teste. În JUnit comparăm rezultatul fiecărui apel cu șirul așteptat. Semnul „–” indică o valoare neevaluată.
 
@@ -22,9 +26,9 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 
 #### Clasele intrărilor
 
-- **N₁** = {n ∈ ℤ | 1000 ≤ n ≤ 99999} · numere valide.
-- **N₂** = {n ∈ ℤ | n < 1000} · numere sub limita inferioară.
-- **N₃** = {n ∈ ℤ | n > 99999} · numere peste limita superioară.
+- **N₁** = {n ∈ ℤ | 1000 ≤ n ≤ 99999}, numere valide
+- **N₂** = {n ∈ ℤ | n < 1000}, numere sub limita inferioară
+- **N₃** = {n ∈ ℤ | n > 99999}, numere peste limita superioară
 
 #### Clasele ieșirilor
 
