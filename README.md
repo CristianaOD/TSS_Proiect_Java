@@ -18,16 +18,32 @@ Derivăm trei seturi de teste din specificație, după modelul din *Laboratoare.
 
 ### 1a · [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
 
-Împărțim intrările în N1 (în interval), N2 (sub interval) și N3 (peste interval). Separăm N1 după cele două ieșiri posibile. Alegem câte un reprezentant din fiecare dintre cele patru clase finale.
+#### Clasele intrărilor
 
-| Clasă | Condiție | n | S | Ieșire |
+- **N₁** = {n ∈ ℤ | 1000 ≤ n ≤ 99999} · numere valide.
+- **N₂** = {n ∈ ℤ | n < 1000} · numere sub limita inferioară.
+- **N₃** = {n ∈ ℤ | n > 99999} · numere peste limita superioară.
+
+#### Clasele ieșirilor
+
+- **I₁** = `"DA"`
+- **I₂** = `"NU"`
+- **I₃** = `"Numarul nu este valid"`
+
+#### Clasele de echivalență finale
+
+Perechea (N, I) descrie toate intrările din clasa N care produc ieșirea I. Împărțim N₁ în două clase după suma cifrelor S. Păstrăm N₂ și N₃ separat, deoarece încalcă limite diferite, chiar dacă produc același mesaj. Alegem câte un reprezentant pentru fiecare clasă finală.
+
+| Clasă și pereche | Condiție | Reprezentant n | S | Ieșire așteptată |
 |---|---|---:|---:|---|
-| C1 | N1, S ∈ {25, 36} | 1789 | 25 | DA |
-| C2 | N1, S ∉ {25, 36} | 1233 | 9 | NU |
-| C3 | N2 | 27 | – | Numarul nu este valid |
-| C4 | N3 | 102000 | – | Numarul nu este valid |
+| C₁ = (N₁, I₁) | n valid, S ∈ {25, 36} | 1789 | 25 | DA |
+| C₂ = (N₁, I₂) | n valid, S ∉ {25, 36} | 1233 | 9 | NU |
+| C₃ = (N₂, I₃) | n < 1000 | 27 | – | Numarul nu este valid |
+| C₄ = (N₃, I₃) | n > 99999 | 102000 | – | Numarul nu este valid |
 
-Pentru 1233, suma este 3², dar se află sub pragul de 25.
+**Exemplu cu ieșirea DA.** Pentru 1789, suma este 1 + 7 + 8 + 9 = 25 = 5². Pragul de 25 este inclus.
+
+**Exemplu cu ieșirea NU.** Pentru 1233, suma este 1 + 2 + 3 + 3 = 9 = 3². Deși este pătrat perfect, suma este sub pragul de 25.
 
 ### 1b · [Valori de frontieră](src/test/java/tss/ValoriFrontieraTest.java)
 
