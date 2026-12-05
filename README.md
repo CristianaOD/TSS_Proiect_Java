@@ -39,6 +39,7 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 #### Clasele de echivalență finale
 
 Partiționarea în clase de echivalență grupează intrările pentru care se aplică aceeași regulă și se așteaptă aceeași ieșire. Separăm N₂ și N₃ deoarece încalcă limite diferite, chiar dacă produc același mesaj.
+
 **?** Alegem câte un reprezentant din fiecare clasă.
 
 - **C₁** = {n ∈ N₁ | ieșirea este I₁}. Suma este 25 sau 36. Alegem n = 1789.
@@ -61,12 +62,11 @@ Partiționarea în clase de echivalență grupează intrările pentru care se ap
 
 ### 1b · [Analiza valorilor de frontieră](src/test/java/tss/ValoriFrontieraTest.java)
 
-Analiza valorilor de frontieră verifică dacă programul acceptă sau respinge corect valorile de la capetele intervalului. Intrarea este numărul întreg `n`. Pentru fiecare limită inclusă alegem și vecinul ei din afara intervalului.
+Verifică dacă programul acceptă sau respinge corect valorile de la capetele intervalului. Intrarea este numărul întreg `n`. Pentru fiecare limită inclusă alegem și vecinul ei din afara intervalului.
 
-- **Limita inferioară** — 999 și 1000.
-- **Limita superioară** — 99999 și 100000.
-- **Caz special inclus în teste** — 1699 are suma 25. Verificăm astfel că pragul sumei este inclus și obținem `DA`.
-- **Exemplu suplimentar** — 1001 are suma 2 și produce `NU`. Îl analizăm la exercițiul 7, în afara setului JUnit măsurat.
+- **Limita inferioară** - 999 și 1000.
+- **Limita superioară** - 99999 și 100000.
+- **Caz special inclus în teste** - 1699 are suma 25. Verificăm astfel că pragul sumei este inclus și obținem `DA`.
 
 #### Teste JUnit pentru valorile de frontieră
 
@@ -84,22 +84,22 @@ Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele pos
 
 #### Cauze
 
-- **C1** — `n` este valid, adică 1000 ≤ n ≤ 99999.
-- **C2** — suma cifrelor lui `n` este un pătrat perfect de cel puțin 25. Pentru o intrare validă, suma trebuie să fie 25 sau 36.
+- **C1** — `n` este valid, adică 1000 ≤ n ≤ 99999
+- **C2** — `n` satisface cerința: suma cifrelor lui `n` este un pătrat perfect mai mare sau egal cu 25. Pentru o intrare validă, suma trebuie să fie 25 sau 36
 
 #### Efecte
 
-- **E1** — mesajul de eroare `Numarul nu este valid`.
-- **E2** — răspunsul `DA`.
-- **E3** — răspunsul `NU`.
+- **E1** — mesajul de eroare `Numarul nu este valid`
+- **E2** — răspunsul `DA`
+- **E3** — răspunsul `NU`
 
 #### Legăturile dintre cauze și efecte
 
 | Regulă | Relație logică | Când apare efectul? |
 |---|---|---|
-| R1 | `NOT C1 → E1` | Numărul este în afara intervalului. |
-| R2 | `C1 AND C2 → E2` | Numărul este valid și suma respectă cerința. |
-| R3 | `C1 AND NOT C2 → E3` | Numărul este valid, dar suma nu respectă cerința. |
+| R1 | `NOT C1 → E1` | Numărul este în afara intervalului |
+| R2 | `C1 AND C2 → E2` | Numărul este valid și suma respectă cerința |
+| R3 | `C1 AND NOT C2 → E3` | Numărul este valid, dar suma nu respectă cerința |
 
 ```mermaid
 flowchart LR
@@ -114,16 +114,14 @@ flowchart LR
 
 Alocăm cinci rânduri celor două cauze și celor trei efecte. Pentru fiecare efect stabilim ce valori ale cauzelor îl produc. Folosim 1 pentru adevărat și 0 pentru fals.
 
-- **E1 = 1** cere C1 = 0. Marcăm C2 cu „–” deoarece programul respinge intrarea înainte să calculeze suma.
-- **E2 = 1** cere C1 = 1 și C2 = 1.
-- **E3 = 1** cere C1 = 1 și C2 = 0.
-
-În fiecare coloană apare un singur efect. În ultimele trei rânduri adăugăm intrarea aleasă pentru regulă, suma cifrelor și ieșirea așteptată.
+- **E1 = 1** cere C1 = 0. Marcăm C2 cu 0 deoarece programul respinge intrarea înainte să calculeze suma
+- **E2 = 1** cere C1 = 1 și C2 = 1
+- **E3 = 1** cere C1 = 1 și C2 = 0
 
 | Cauză / efect | R1 | R2 | R3 |
 |---|---|---|---|
 | C1 | 0 | 1 | 1 |
-| C2 | – | 1 | 0 |
+| C2 | 0 | 1 | 0 |
 | E1 = ¬C1 | 1 | 0 | 0 |
 | E2 = C1 ∧ C2 | 0 | 1 | 0 |
 | E3 = C1 ∧ ¬C2 | 0 | 0 | 1 |
