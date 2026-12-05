@@ -135,14 +135,6 @@ Pentru 9999 verificăm al doilea pătrat acceptat, 36. Pentru 1899, suma depăș
 
 Să se măsoare separat acoperirea obținută de fiecare set de la exercițiul 1 și să se compare rezultatele.
 
-### Rapoartele JaCoCo
-
-[Clase de echivalență](docs/jacoco/echivalenta.md) · [Valori de frontieră](docs/jacoco/frontiera.md) · [Graf cauză–efect](docs/jacoco/cauza-efect.md) · [MC/DC](docs/jacoco/mcdc.md)
-
-Aceste rapoarte se citesc direct pe GitHub. Pentru paginile interactive, deschide [arhiva HTML](docs/jacoco/rapoarte.zip), apasă **Download raw file**, extrage întreaga arhivă și deschide fișierul `index.html` din profilul dorit. Identificatorii sesiunilor locale sunt înlocuiți cu numele profilurilor.
-
-După modificarea sursei sau a testelor, rulează cele trei comenzi de mai jos și `mvn -Pmcdc verify`, apoi `python tools/exporta-jacoco.py` pentru a actualiza copiile publicate. Rapoartele locale sunt în `target/site/jacoco/<profil>/index.html`.
-
 ### Rularea și măsurarea
 
 Rulăm fiecare set funcțional separat pentru a măsura contribuția lui. Fiecare profil scrie propriul fișier de execuție și propriul raport.
@@ -153,7 +145,7 @@ mvn -Pfrontiera verify
 mvn -Pcauza-efect verify
 ```
 
-În [pom.xml](pom.xml), fiecare profil selectează o singură clasă JUnit. JaCoCo folosește `append=false`, deci datele unei rulări anterioare nu se adaugă la cele curente. Pentru fiecare indicator calculăm procentul ca **100 × numărul de elemente acoperite / numărul total de elemente**, folosind contoarele din `jacoco.xml`.
+Fiecare profil selectează o singură clasă JUnit. JaCoCo folosește `append=false`, deci datele unei rulări anterioare nu se adaugă la cele curente. Pentru fiecare indicator calculăm procentul ca **100 × numărul de elemente acoperite / numărul total de elemente**, folosind contoarele din `jacoco.xml`.
 
 ### Condiții individuale și decizii
 
@@ -175,9 +167,7 @@ Fiecare metodă are 8 ramuri în JaCoCo. Patru corespund celor două condiții d
 | 27 | – | 0 | – | 0 | – | – | – |
 | 102000 | – | 1 | 0 | 0 | – | – | – |
 
-Cele două intrări valide au sumele 25 și 9. Ambele sunt pătrate perfecte, așa că lipsește rezultatul fals al condiției `gasit == 1`. Lipsește C3 = 0.
-
-[Raport JaCoCo](docs/jacoco/echivalenta.md) · Ramuri în `calculeaza` **8/8**, în `isPatratPerfect` **7/8**.
+Cele două intrări valide au sumele 25 și 9. Ambele sunt pătrate perfecte, așa că lipsește rezultatul fals al condiției `gasit == 1`.
 
 ### 2b · Valori de frontieră
 
@@ -191,8 +181,6 @@ Cele două intrări valide au sumele 25 și 9. Ambele sunt pătrate perfecte, a�
 
 Intrările 999 și 100000 sunt respinse la verificarea unor limite diferite. Intrările valide cu sumele 1, 45 și 25 acoperă toate ramurile din verificarea proprietății. Toate cele patru condiții iau ambele valori.
 
-[Raport JaCoCo](docs/jacoco/frontiera.md) · Ramuri în `calculeaza` **8/8**, în `isPatratPerfect` **8/8**.
-
 ### 2c · Graf cauză–efect
 
 | n | S | C1 | C2 | D1 | C3 | C4 | D2 |
@@ -203,15 +191,38 @@ Intrările 999 și 100000 sunt respinse la verificarea unor limite diferite. Int
 
 Intrarea invalidă 43 oprește verificarea la limita inferioară. Setul nu testează nici respingerea unei valori peste limita superioară, nici un pătrat perfect sub prag. Lipsesc C2 = 0 și C4 = 0.
 
-[Raport JaCoCo](docs/jacoco/cauza-efect.md) · Ramuri în `calculeaza` **7/8**, în `isPatratPerfect` **7/8**.
+### Rezultatele JaCoCo pe metode
+
+O instrucțiune este o operație din codul compilat Java. O linie de sursă este acoperită dacă se execută cel puțin o instrucțiune asociată ei. Pentru ramuri, JaCoCo numără separat căile de execuție parcurse la fiecare bifurcație.
+
+Rapoartele de mai jos indică **elemente acoperite / total**. Numărul de linii și de instrucțiuni acoperite este identic în cele trei rulări. Ultimele trei coloane arată ramurile acoperite separat de seturile de echivalență (1a), de frontieră (1b) și cauză–efect (1c). Semnul „–” indică absența ramurilor.
+
+| Metodă | Linii | Instrucțiuni | 1a | 1b | 1c |
+|---|---:|---:|---:|---:|---:|
+| `calculeaza` | 10/10 | 44/44 | 8/8 | 8/8 | 7/8 |
+| `isPatratPerfect` | 7/7 | 43/43 | 7/8 | 8/8 | 7/8 |
+| Constructor implicit | 0/1 | 0/3 | – | – | – |
+
+### Acoperirea ramurilor pe linii de cod
+
+Tabelul cuprinde toate cele șase linii din clasa `PatratPerfect` la care JaCoCo înregistrează ramuri. Pe liniile 6, 7 și 11, `n` reprezintă suma cifrelor. Pe linia 24, `n` este numărul de intrare.
+
+| Linie | Condiție evaluată | 1a | 1b | 1c |
+|---:|---|---:|---:|---:|
+| 6 | `i * i <= n` | 2/2 | 2/2 | 2/2 |
+| 7 | `i * i == n` | 2/2 | 2/2 | 2/2 |
+| 11 | `gasit == 1 && n >= 25` | 3/4 | 4/4 | 3/4 |
+| 24 | `n >= 1000 && n <= 99999` | 4/4 | 4/4 | 3/4 |
+| 27 | `nr > 0` | 2/2 | 2/2 | 2/2 |
+| 32 | `isPatratPerfect(sum)` | 2/2 | 2/2 | 2/2 |
 
 ### Compararea rezultatelor pentru clasa PatratPerfect
 
 | Set | Linii | Instrucțiuni | Ramuri |
 |---|---:|---:|---:|
-| Clase de echivalență | 17/18 (94,4%) | 87/90 (96,7%) | 15/16 (93,75%) |
-| Valori de frontieră | 17/18 (94,4%) | 87/90 (96,7%) | 16/16 (100%) |
-| Graf cauză–efect | 17/18 (94,4%) | 87/90 (96,7%) | 14/16 (87,5%) |
+| Clase de echivalență | 17/18 (94,44%) | 87/90 (96,67%) | 15/16 (93,75%) |
+| Valori de frontieră | 17/18 (94,44%) | 87/90 (96,67%) | 16/16 (100%) |
+| Graf cauză–efect | 17/18 (94,44%) | 87/90 (96,67%) | 14/16 (87,50%) |
 
 Cele trei seturi execută toate cele 17 linii ale metodelor. Linia neacoperită din raportul clasei aparține constructorului implicit, deoarece metoda testată este statică. Constructorul conține și cele 3 instrucțiuni neexecutate. Dacă luăm doar cele două metode, fiecare set acoperă 17/17 linii și 87/87 instrucțiuni.
 
