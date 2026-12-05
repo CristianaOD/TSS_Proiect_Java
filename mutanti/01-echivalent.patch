@@ -1,0 +1,12 @@
+diff --git a/src/main/java/tss/PatratPerfect.java b/src/main/java/tss/PatratPerfect.java
+--- a/src/main/java/tss/PatratPerfect.java
++++ b/src/main/java/tss/PatratPerfect.java
+@@ -24,7 +24,7 @@ public class PatratPerfect {
+         if (n >= 1000 && n <= 99999) {
+             Integer nr = n, sum = 0;
+             int c;
+-            while (nr > 0) {
++            while (nr != 0) {
+                 c = nr % 10;
+                 nr = nr / 10;
+                 sum = sum + c;

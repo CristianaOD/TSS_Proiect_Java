@@ -1,0 +1,25 @@
+metoda,linie,index,operator,modificare,echivalenta,frontiera,cauza-efect,functionala,mcdc
+calculeaza,24,6,org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator,changed conditional boundary,SURVIVED,KILLED,SURVIVED,KILLED,KILLED
+calculeaza,24,10,org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator,changed conditional boundary,SURVIVED,KILLED,SURVIVED,KILLED,SURVIVED
+calculeaza,27,24,org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator,changed conditional boundary,TIMED_OUT,TIMED_OUT,TIMED_OUT,TIMED_OUT,TIMED_OUT
+calculeaza,28,30,org.pitest.mutationtest.engine.gregor.mutators.MathMutator,Replaced integer modulus with multiplication,KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,29,37,org.pitest.mutationtest.engine.gregor.mutators.MathMutator,Replaced integer division with multiplication,KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,30,45,org.pitest.mutationtest.engine.gregor.mutators.MathMutator,Replaced integer addition with subtraction,KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,24,6,org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator,negated conditional,KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,24,10,org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator,negated conditional,KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,27,24,org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator,negated conditional,KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,32,55,org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator,negated conditional,KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,33,59,org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator,"replaced return value with """" for tss/PatratPerfect::calculeaza",KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,34,64,org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator,"replaced return value with """" for tss/PatratPerfect::calculeaza",KILLED,KILLED,KILLED,KILLED,KILLED
+calculeaza,36,69,org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator,"replaced return value with """" for tss/PatratPerfect::calculeaza",KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,6,17,org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator,changed conditional boundary,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,11,53,org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator,changed conditional boundary,KILLED,KILLED,SURVIVED,KILLED,KILLED
+isPatratPerfect,6,14,org.pitest.mutationtest.engine.gregor.mutators.MathMutator,Replaced integer multiplication with division,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,7,22,org.pitest.mutationtest.engine.gregor.mutators.MathMutator,Replaced integer multiplication with division,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,8,33,org.pitest.mutationtest.engine.gregor.mutators.MathMutator,Replaced integer addition with subtraction,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,6,17,org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator,negated conditional,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,7,25,org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator,negated conditional,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,11,49,org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator,negated conditional,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,11,53,org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator,negated conditional,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,12,58,org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator,replaced Boolean return with False for tss/PatratPerfect::isPatratPerfect,KILLED,KILLED,KILLED,KILLED,KILLED
+isPatratPerfect,13,64,org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator,replaced Boolean return with True for tss/PatratPerfect::isPatratPerfect,KILLED,KILLED,KILLED,KILLED,KILLED

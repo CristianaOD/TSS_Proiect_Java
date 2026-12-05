@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 820" width="840"><title>Graful detaliat al programului</title><rect width="100%" height="100%" fill="white"/>
+<text x="163" y="42" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">10</text>
+<text x="163" y="114" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">11</text>
+<text x="263" y="174" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">21</text>
+<text x="398" y="792" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">22</text>
+<text x="88" y="626" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">18</text>
+<text x="618" y="42" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">18</text>
+<text x="618" y="114" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">1</text>
+<text x="618" y="181" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">2</text>
+<text x="618" y="248" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">3</text>
+<text x="599" y="316" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">4</text>
+<text x="531" y="377" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">5</text>
+<text x="592" y="437" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">6</text>
+<text x="681" y="493" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">7</text>
+<text x="594" y="561" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">8</text>
+<text x="738" y="561" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">9</text>
+<text x="662" y="642" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">18</text>
+<text x="549" y="709" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">19</text>
+<text x="772" y="709" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">20</text>
+<text x="88" y="174" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">12</text>
+<text x="88" y="242" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">13</text>
+<text x="88" y="310" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">14</text>
+<text x="88" y="378" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">15</text>
+<text x="88" y="446" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">16</text>
+<text x="88" y="514" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">17</text>
+<path d="M163.0 52.0 L163.0 92.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M163.0 92.0 L158.5 82.0 L167.5 82.0 Z"/>
+<path d="M150.51 118.0 L100.49 158.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M100.49 158.0 L105.49 148.24 L111.11 155.26 Z"/>
+<path d="M88.0 184.0 L88.0 220.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M88.0 220.0 L83.5 210.0 L92.5 210.0 Z"/>
+<path d="M88.0 252.0 L88.0 288.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M88.0 288.0 L83.5 278.0 L92.5 278.0 Z"/>
+<path d="M88.0 320.0 L88.0 356.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M88.0 356.0 L83.5 346.0 L92.5 346.0 Z"/>
+<path d="M88.0 388.0 L88.0 424.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M88.0 424.0 L83.5 414.0 L92.5 414.0 Z"/>
+<path d="M88.0 456.0 L88.0 492.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M88.0 492.0 L83.5 482.0 L92.5 482.0 Z"/>
+<path d="M176.72 116.23 L249.28 159.77" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M249.28 159.77 L238.39 158.49 L243.03 150.77 Z"/>
+<path d="M266.41 183.63 L394.59 770.37" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M394.59 770.37 L388.06 761.56 L396.86 759.64 Z"/>
+<path d="M618.0 58.0 L618.0 92.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M618.0 92.0 L613.5 82.0 L622.5 82.0 Z"/>
+<path d="M618.0 124.0 L618.0 159.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M618.0 159.0 L613.5 149.0 L622.5 149.0 Z"/>
+<path d="M618.0 191.0 L618.0 226.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M618.0 226.0 L613.5 216.0 L622.5 216.0 Z"/>
+<path d="M613.69 257.41 L603.31 294.59" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M603.31 294.59 L601.67 283.75 L610.33 286.17 Z"/>
+<path d="M587.09 320.68 L542.91 360.32" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M542.91 360.32 L547.35 350.29 L553.35 356.99 Z"/>
+<path d="M542.41 382.22 L580.59 419.78" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M580.59 419.78 L570.3 415.98 L576.62 409.56 Z"/>
+<path d="M598.08 325.97 L592.92 415.03" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M592.92 415.03 L589.01 404.79 L597.99 405.31 Z"/>
+<path d="M621.98 257.5 L677.02 471.5" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M677.02 471.5 L670.17 462.94 L678.89 460.7 Z"/>
+<path d="M668.39 496.85 L606.61 545.15" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M606.61 545.15 L611.72 535.44 L617.26 542.54 Z"/>
+<path d="M604.29 567.25 L647.85 619.15" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M647.85 619.15 L637.97 614.38 L644.87 608.6 Z"/>
+<path d="M643.08 647.22 L562.76 694.84" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M562.76 694.84 L569.06 685.87 L573.66 693.61 Z"/>
+<path d="M534.98 710.71 L412.02 778.29" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M412.02 778.29 L418.61 769.53 L422.95 777.41 Z"/>
+<path d="M691.28 499.26 L727.72 542.74" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M727.72 542.74 L717.85 537.97 L724.75 532.19 Z"/>
+<path d="M727.05 566.67 L677.05 619.96" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M677.05 619.96 L680.61 609.59 L687.17 615.75 Z"/>
+<path d="M680.79 647.44 L758.34 694.68" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M758.34 694.68 L747.46 693.32 L752.14 685.64 Z"/>
+<path d="M756.38 706.47 L413.62 782.53" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M413.62 782.53 L422.41 775.97 L424.35 784.75 Z"/>
+<path d="M72.0 508.0 C9 508 9 304 72.0 304.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M72.0 304.0 L62.0 308.5 L62.0 299.5 Z"/>
+<path d="M104.0 304.0 C225 304 225 620 110.0 620.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M110.0 620.0 L120.0 615.5 L120.0 624.5 Z"/>
+<path d="M576.0 431.0 C409 431 409 242 602.0 242.0" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M602.0 242.0 L592.0 246.5 L592.0 237.5 Z"/>
+</svg>

@@ -1,0 +1,12 @@
+diff --git a/src/main/java/tss/PatratPerfect.java b/src/main/java/tss/PatratPerfect.java
+--- a/src/main/java/tss/PatratPerfect.java
++++ b/src/main/java/tss/PatratPerfect.java
+@@ -8,7 +8,7 @@ public class PatratPerfect {
+                 gasit++;
+             }
+         }
+-        if (gasit == 1 && n >= 25)
++        if (gasit == 1 && n > 25)
+             return true;
+         else return false;
+     }

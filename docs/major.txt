@@ -1,0 +1,52 @@
+1:AOR:*(int,int):%(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):6:142:i * i |==> i % i
+2:AOR:*(int,int):+(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):6:142:i * i |==> i + i
+3:AOR:*(int,int):-(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):6:142:i * i |==> i - i
+4:AOR:*(int,int):/(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):6:142:i * i |==> i / i
+5:ROR:<=(int,int):<(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):6:142:i * i <= n |==> i * i < n
+6:ROR:<=(int,int):==(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):6:142:i * i <= n |==> i * i == n
+7:AOR:*(int,int):%(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):7:177:i * i |==> i % i
+8:AOR:*(int,int):+(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):7:177:i * i |==> i + i
+9:AOR:*(int,int):-(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):7:177:i * i |==> i - i
+10:AOR:*(int,int):/(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):7:177:i * i |==> i / i
+11:ROR:==(int,int):<=(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):7:177:i * i == n |==> i * i <= n
+12:ROR:==(int,int):>=(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):7:177:i * i == n |==> i * i >= n
+13:ROR:==(int,int):FALSE(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):7:183:i * i == n |==> false
+14:STD:<INC>:<NO-OP>:tss.PatratPerfect@isPatratPerfect(java.lang.Integer):8:207:gasit++; |==> <NO-OP>
+15:ROR:==(int,int):<=(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:252:gasit == 1 |==> gasit <= 1
+16:ROR:==(int,int):>=(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:252:gasit == 1 |==> gasit >= 1
+17:ROR:==(int,int):FALSE(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:258:gasit == 1 |==> false
+18:ROR:>=(int,int):==(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:266:n >= 25 |==> n == 25
+19:ROR:>=(int,int):>(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:266:n >= 25 |==> n > 25
+20:ROR:>=(int,int):TRUE(int,int):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:268:n >= 25 |==> true
+21:COR:&&(boolean,boolean):==(boolean,boolean):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:252:gasit == 1 && n >= 25 |==> gasit == 1 == n >= 25
+22:COR:&&(boolean,boolean):FALSE(boolean,boolean):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:263:gasit == 1 && n >= 25 |==> false
+23:COR:&&(boolean,boolean):LHS(boolean,boolean):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:252:gasit == 1 && n >= 25 |==> gasit == 1
+24:COR:&&(boolean,boolean):RHS(boolean,boolean):tss.PatratPerfect@isPatratPerfect(java.lang.Integer):11:266:gasit == 1 && n >= 25 |==> n >= 25
+25:ROR:>=(int,int):==(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):24:709:n >= 1000 |==> n == 1000
+26:ROR:>=(int,int):>(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):24:709:n >= 1000 |==> n > 1000
+27:ROR:>=(int,int):TRUE(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):24:711:n >= 1000 |==> true
+28:ROR:<=(int,int):<(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):24:722:n <= 99999 |==> n < 99999
+29:ROR:<=(int,int):==(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):24:722:n <= 99999 |==> n == 99999
+30:ROR:<=(int,int):TRUE(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):24:724:n <= 99999 |==> true
+31:COR:&&(boolean,boolean):==(boolean,boolean):tss.PatratPerfect@calculeaza(java.lang.Integer):24:709:n >= 1000 && n <= 99999 |==> n >= 1000 == n <= 99999
+32:COR:&&(boolean,boolean):FALSE(boolean,boolean):tss.PatratPerfect@calculeaza(java.lang.Integer):24:719:n >= 1000 && n <= 99999 |==> false
+33:COR:&&(boolean,boolean):LHS(boolean,boolean):tss.PatratPerfect@calculeaza(java.lang.Integer):24:709:n >= 1000 && n <= 99999 |==> n >= 1000
+34:COR:&&(boolean,boolean):RHS(boolean,boolean):tss.PatratPerfect@calculeaza(java.lang.Integer):24:722:n >= 1000 && n <= 99999 |==> n <= 99999
+35:ROR:>(int,int):!=(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):27:811:nr > 0 |==> nr != 0
+36:ROR:>(int,int):>=(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):27:811:nr > 0 |==> nr >= 0
+37:AOR:%(int,int):*(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):28:841:nr % 10 |==> nr * 10
+38:AOR:%(int,int):+(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):28:841:nr % 10 |==> nr + 10
+39:AOR:%(int,int):-(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):28:841:nr % 10 |==> nr - 10
+40:AOR:%(int,int):/(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):28:841:nr % 10 |==> nr / 10
+41:AOR:/(int,int):%(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):29:871:nr / 10 |==> nr % 10
+42:AOR:/(int,int):*(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):29:871:nr / 10 |==> nr * 10
+43:AOR:/(int,int):+(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):29:871:nr / 10 |==> nr + 10
+44:AOR:/(int,int):-(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):29:871:nr / 10 |==> nr - 10
+45:STD:<ASSIGN>:<NO-OP>:tss.PatratPerfect@calculeaza(java.lang.Integer):29:866:nr = nr / 10; |==> <NO-OP>
+46:AOR:+(int,int):%(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):30:902:sum + c |==> sum % c
+47:AOR:+(int,int):*(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):30:902:sum + c |==> sum * c
+48:AOR:+(int,int):-(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):30:902:sum + c |==> sum - c
+49:AOR:+(int,int):/(int,int):tss.PatratPerfect@calculeaza(java.lang.Integer):30:902:sum + c |==> sum / c
+50:STD:<ASSIGN>:<NO-OP>:tss.PatratPerfect@calculeaza(java.lang.Integer):30:896:sum = sum + c; |==> <NO-OP>
+51:COR:<METHOD_INVOCATION(java.lang.Boolean)>:FALSE:tss.PatratPerfect@calculeaza(java.lang.Integer):32:956:isPatratPerfect(sum) |==> false
+52:COR:<METHOD_INVOCATION(java.lang.Boolean)>:TRUE:tss.PatratPerfect@calculeaza(java.lang.Integer):32:956:isPatratPerfect(sum) |==> true
