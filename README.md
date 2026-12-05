@@ -244,11 +244,11 @@ Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea 
            public class PatratPerfect {
 /*  1   */     static Boolean isPatratPerfect(Integer n) {
 /*  2   */         Integer gasit = 0;
-/* 3, 6 */         for (int i = 1; i * i <= n; i++) {
+/*  3   */         for (int i = 1; i * i <= n; i++) {
 /*  4   */             if (i * i == n) {
 /*  5   */                 gasit++;
                        }
-                   }
+/*  6   */         }
 /*  7   */         if (gasit == 1 && n >= 25)
 /*  8   */             return true;
 /*  9   */         else return false;
@@ -273,7 +273,7 @@ Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea 
            }
 ```
 
-În bucla `for`, inițializăm `i = 1` o singură dată. La pasul **3** verificăm condiția `i * i <= n`. După executarea corpului buclei, la pasul **6** incrementăm `i` și revenim la pasul **3**. De aceea, pe aceeași linie de cod apar două numere.
+În bucla `for`, inițializăm `i = 1` o singură dată. La pasul **3** verificăm condiția `i * i <= n`. Pasul **6** marchează acolada care închide corpul buclei. La sfârșitul fiecărei iterații se execută `i++` din antetul buclei, apoi revenim la pasul **3**.
 
 #### Corespondența dintre cod și graf
 
@@ -283,7 +283,7 @@ Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea 
 | 14–17 | 27–30 | Testăm `nr > 0`, extragem ultima cifră, o eliminăm din număr și o adunăm la sumă. |
 | 18 | 32 | Apelăm `isPatratPerfect(sum)`. |
 | 1–3 | 4–6 | Intrare în metoda auxiliară, inițializarea lui `gasit` și a lui `i`, testul i² ≤ S. |
-| 4–6 | 7, 8, 6 | Testăm i² = S, incrementăm `gasit` dacă există egalitate, apoi incrementăm `i`. |
+| 4–6 | 7, 8, 10 | Testăm i² = S, incrementăm `gasit` dacă există egalitate și ajungem la sfârșitul corpului buclei. |
 | 7–9 | 11–13 | Testăm `gasit == 1 && n >= 25`, unde n este suma S. Întoarcem `true` (8) sau `false` (9). |
 | 18–20 | 32–34 | Testăm rezultatul apelului și întoarcem DA (19) sau NU (20). |
 | 21–22 | 36, 38 | Mesaj pentru intrare invalidă (21) și ieșire comună (22). |
