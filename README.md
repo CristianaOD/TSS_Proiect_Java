@@ -2,7 +2,7 @@
 
 ## Cerința programului
 
-Se dă un număr întreg `n`, cuprins între 1000 și 99999 inclusiv. Să se verifice dacă suma cifrelor lui `n` este un pătrat perfect de cel puțin 25.
+Se dă un număr întreg `n`, cuprins între 1000 și 99999 inclusiv. Să se verifice dacă suma cifrelor lui `n` este un pătrat perfect și mai mare sau egală cu 25.
 
 Programul va întoarce un `String` astfel:
 
