@@ -16,7 +16,7 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 
 ## Exercițiul 1 · Testare funcțională
 
-Derivăm trei seturi de teste din specificație, după modelul din *Laboratoare.pdf*, pp. 1–4. Fiecare rând de test este verificat în JUnit prin compararea rezultatului metodei cu șirul așteptat. Semnul „–” indică o valoare neevaluată.
+În testarea funcțională alegem intrările și stabilim ieșirile așteptate pornind de la cerința programului. Folosim trei tehnici pentru a construi seturile de teste. În JUnit comparăm rezultatul fiecărui apel cu șirul așteptat. Semnul „–” indică o valoare neevaluată.
 
 ### 1a · [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
 
@@ -34,22 +34,47 @@ Derivăm trei seturi de teste din specificație, după modelul din *Laboratoare.
 
 #### Clasele de echivalență finale
 
-Perechea (N, I) descrie toate intrările din clasa N care produc ieșirea I. Împărțim N₁ în două clase după suma cifrelor S. Păstrăm N₂ și N₃ separat, deoarece încalcă limite diferite, chiar dacă produc același mesaj. Alegem câte un reprezentant pentru fiecare clasă finală.
+Partiționarea în clase de echivalență grupează intrările pentru care se aplică aceeași regulă și se așteaptă aceeași ieșire. Alegem câte un reprezentant din fiecare clasă. Separăm N₂ și N₃ deoarece încalcă limite diferite, chiar dacă produc același mesaj.
 
-| Clasă și pereche | Condiție | Reprezentant n | S | Ieșire așteptată |
-|---|---|---:|---:|---|
-| C₁ = (N₁, I₁) | n valid, S ∈ {25, 36} | 1789 | 25 | DA |
-| C₂ = (N₁, I₂) | n valid, S ∉ {25, 36} | 1233 | 9 | NU |
-| C₃ = (N₂, I₃) | n < 1000 | 27 | – | Numarul nu este valid |
-| C₄ = (N₃, I₃) | n > 99999 | 102000 | – | Numarul nu este valid |
+- **C₁** = {n ∈ N₁ | ieșirea este I₁}. Suma este 25 sau 36. Alegem n = 1789.
+- **C₂** = {n ∈ N₁ | ieșirea este I₂}. Suma nu este nici 25, nici 36. Alegem n = 1233.
+- **C₃** = {n ∈ N₂ | ieșirea este I₃}. Alegem n = 27.
+- **C₄** = {n ∈ N₃ | ieșirea este I₃}. Alegem n = 102000.
+
+#### Teste JUnit pentru clasele de echivalență
+
+| Clasă | n | S | Ieșire așteptată |
+|---|---:|---:|---|
+| C₁ | 1789 | 25 | DA |
+| C₂ | 1233 | 9 | NU |
+| C₃ | 27 | – | Numarul nu este valid |
+| C₄ | 102000 | – | Numarul nu este valid |
 
 **Exemplu cu ieșirea DA.** Pentru 1789, suma este 1 + 7 + 8 + 9 = 25 = 5². Pragul de 25 este inclus.
 
 **Exemplu cu ieșirea NU.** Pentru 1233, suma este 1 + 2 + 3 + 3 = 9 = 3². Deși este pătrat perfect, suma este sub pragul de 25.
 
-### 1b · [Valori de frontieră](src/test/java/tss/ValoriFrontieraTest.java)
+#### Alte exemple de încadrare
 
-Verificăm fiecare limită inclusă și vecinul ei din afara intervalului. Niciunul dintre aceste patru teste nu produce DA. Adăugăm 1699 pentru a verifica dacă pragul sumei este inclus.
+Aceste exemple ilustrează clasele și sunt în afara setului JUnit măsurat. Atât 5413, cât și 8200 aparțin clasei C₂, deoarece sumele lor sunt sub 25.
+
+| n | S | Clasă | Ieșire așteptată |
+|---:|---:|---|---|
+| 5413 | 13 | C₂ | NU |
+| 8200 | 10 | C₂ | NU |
+| 29 | – | C₃ | Numarul nu este valid |
+| 1234567 | – | C₄ | Numarul nu este valid |
+
+### 1b · [Analiza valorilor de frontieră](src/test/java/tss/ValoriFrontieraTest.java)
+
+Analiza valorilor de frontieră verifică dacă programul acceptă sau respinge corect valorile de la capetele intervalului. Intrarea este numărul întreg `n`. Pentru fiecare limită inclusă alegem și vecinul ei din afara intervalului.
+
+- **Limita inferioară** — 999 și 1000.
+- **Limita superioară** — 99999 și 100000.
+- **Caz special inclus în teste** — 1699 are suma 25. Verificăm astfel că pragul sumei este inclus și obținem `DA`.
+- **Exemplu suplimentar** — 1001 are suma 2 și produce `NU`. Îl analizăm la exercițiul 7, în afara setului JUnit măsurat.
+
+#### Teste JUnit pentru valorile de frontieră
 
 | Alegere | n | S | Ieșire |
 |---|---:|---:|---|
@@ -61,7 +86,26 @@ Verificăm fiecare limită inclusă și vecinul ei din afara intervalului. Niciu
 
 ### 1c · [Graf cauză–efect](src/test/java/tss/CauzaEfectTest.java)
 
-Aici C1 și C2 desemnează cauze. C1 arată că n este valid. C2 grupează cele două proprietăți ale sumei și este adevărată dacă S este pătrat perfect și S ≥ 25.
+Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele posibile (efectele). Din aceste legături construim un tabel de decizie și alegem o intrare pentru fiecare regulă.
+
+#### Cauze
+
+- **C1** — `n` este valid, adică 1000 ≤ n ≤ 99999.
+- **C2** — suma cifrelor lui `n` este un pătrat perfect de cel puțin 25. Pentru o intrare validă, suma trebuie să fie 25 sau 36.
+
+#### Efecte
+
+- **E1** — mesajul de eroare `Numarul nu este valid`.
+- **E2** — răspunsul `DA`.
+- **E3** — răspunsul `NU`.
+
+#### Legăturile dintre cauze și efecte
+
+| Regulă | Relație logică | Când apare efectul? |
+|---|---|---|
+| R1 | `NOT C1 → E1` | Numărul este în afara intervalului. |
+| R2 | `C1 AND C2 → E2` | Numărul este valid și suma respectă cerința. |
+| R3 | `C1 AND NOT C2 → E3` | Numărul este valid, dar suma nu respectă cerința. |
 
 ```mermaid
 flowchart LR
@@ -72,7 +116,15 @@ flowchart LR
     C2 --> F[NEGARE] --> D
 ```
 
-Dacă C1 este falsă, apare E1 indiferent de C2. Dacă C1 este adevărată, C2 decide între E2 și E3. Obținem trei reguli și alegem un test pentru fiecare. În tabel, 1 înseamnă adevărat și 0 înseamnă fals.
+#### Construirea tabelului de decizie
+
+Alocăm cinci rânduri celor două cauze și celor trei efecte. Pentru fiecare efect stabilim ce valori ale cauzelor îl produc. Folosim 1 pentru adevărat și 0 pentru fals.
+
+- **E1 = 1** cere C1 = 0. Marcăm C2 cu „–” deoarece programul respinge intrarea înainte să calculeze suma.
+- **E2 = 1** cere C1 = 1 și C2 = 1.
+- **E3 = 1** cere C1 = 1 și C2 = 0.
+
+În fiecare coloană apare un singur efect. În ultimele trei rânduri adăugăm intrarea aleasă pentru regulă, suma cifrelor și ieșirea așteptată.
 
 | Cauză / efect | R1 | R2 | R3 |
 |---|---|---|---|
@@ -113,7 +165,7 @@ mvn -Pcauza-efect verify
 
 ### Condiții individuale și decizii
 
-Urmăm notația din *Laboratoare.pdf*, pp. 5–6. În metoda auxiliară, parametrul `n` reprezintă suma S. În tabele, 1 înseamnă adevărat, 0 fals și „–” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
+Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și rezultatul deciziei din care face parte. În metoda auxiliară, parametrul `n` reprezintă suma S. În tabele, 1 înseamnă adevărat, 0 fals și „–” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
 
 | Metodă | Prima condiție | A doua condiție | Decizie |
 |---|---|---|---|
@@ -179,7 +231,7 @@ Să se construiască graful orientat al programului, să se calculeze complexita
 
 ### 3a · De la program la graf
 
-Numerotarea urmează modelul din *Laboratoare.pdf*, pp. 4–5. Fiecare expresie cu `&&` este reprezentată printr-o singură decizie. Tabelul leagă pașii din desen de [sursa Java](src/main/java/tss/PatratPerfect.java).
+Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea posibilă de execuție. Fiecare expresie cu `&&` este reprezentată printr-o singură decizie. Tabelul leagă pașii din desen de [sursa Java](src/main/java/tss/PatratPerfect.java).
 
 | Pași | Linii Java | Operații în ordinea numerotării |
 |---|---|---|
@@ -196,14 +248,14 @@ Numerotarea urmează modelul din *Laboratoare.pdf*, pp. 4–5. Fiecare expresie 
 
 [Imagine PNG](docs/graf-laborator.png) · [Desen vectorial editabil](docs/graf-laborator.svg)
 
-Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))` de la linia 32. Ca în desenul de laborator, citim aceeași etichetă în două momente.
+Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))` de la linia 32. Citim aceeași etichetă în două momente.
 
 - **La apel**, din 14 coborâm la 18 în stânga și continuăm de la 18 sus în dreapta spre 1.
 - **La întoarcere**, urmăm 8 → 18 → 19 pentru `true` sau 9 → 18 → 20 pentru `false`.
 
 ### 3b · Graful derivat și complexitatea ciclomatică
 
-Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux G cu pașii grupați ca în notițele de laborator. Simpla repetare a etichetei 18 nu stabilește complexitatea. Contează cum reprezentăm apelul și întoarcerea.
+Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux G cu pașii grupați. Simpla repetare a etichetei 18 nu stabilește complexitatea. Contează cum reprezentăm apelul și întoarcerea.
 
 - Începem la 11, prima decizie după intrarea 10. Grupăm pașii consecutivi 12–13, 15–17 și 1–2.
 - La apel, traseul 14 → 18 → 1–2 devine arcul 14 → 1–2.
@@ -261,7 +313,7 @@ Să se găsească un set de teste care satisface criteriul *Modified Condition/D
 
 Fiecare decizie și fiecare condiție individuală trebuie să ia ambele valori de adevăr. Pentru a demonstra influența independentă a unei condiții, alegem două teste în care se schimbă atât valoarea ei, cât și rezultatul deciziei, iar celelalte condiții ale aceleiași decizii își păstrează valoarea logică.
 
-Ca în *Laboratoare.pdf*, pp. 5–6, pentru o conjuncție alegem combinațiile **(1, 1), (1, 0), (0, 1)**. Comparăm prima combinație cu fiecare dintre celelalte două. Păstrăm notația C1–C4 de la exercițiul 2.
+Pentru o conjuncție de două condiții alegem combinațiile **(1, 1), (1, 0), (0, 1)**. Comparăm prima combinație cu fiecare dintre celelalte două. Păstrăm notația C1–C4 de la exercițiul 2.
 
 În tabele, 1 înseamnă adevărat și 0 fals. **1\*** înseamnă că predicatul este adevărat pentru datele testului, dar Java nu îl evaluează, deoarece primul operand al lui `&&` este fals. La exercițiul 2 am marcat aceeași situație cu „–”.
 
@@ -501,7 +553,7 @@ Comanda compilează proiectul și rulează cele 17 cazuri JUnit, dintre care 12 
 
 | Instrument și scop | Solicitare și rezultat | Verificare |
 |---|---|---|
-| ChatGPT, pentru specificație și testare funcțională | Formularea unei probleme cu două metode după exemplul din laborator. La solicitările utilizatoarei, soluția a fost adaptată la suma cifrelor, pragul 25 și mesajul de eroare din ultimul `else`. | Rularea celor trei seturi JUnit separat și verificarea valorilor așteptate. |
+| ChatGPT, pentru specificație și testare funcțională | Formularea unei probleme cu două metode. La solicitările utilizatoarei, soluția a fost adaptată la suma cifrelor, pragul 25 și mesajul de eroare din ultimul `else`. | Rularea celor trei seturi JUnit separat și verificarea valorilor așteptate. |
 | ChatGPT, pentru proiect și documentație | Separarea documentației Word de codul Java și completarea proiectului cu testele structurale, configurarea acoperirii și testarea de mutație. | Rulare Maven cu 17 cazuri și verificarea rapoartelor JaCoCo și PIT. |
 
 ### Lucrul în proiect cu ChatGPT / Codex
@@ -510,9 +562,9 @@ Tabelul consemnează solicitările și verificările efectuate de asistent în a
 
 | Scop și solicitare | Rezultat și verificare efectuată de asistent | Verificare propusă pentru echipă |
 |---|---|---|
-| Evaluarea temei pentru doi membri și adaptarea exercițiului 1 după modelul de laborator | Specificație, tabele și graf cauză–efect. Cele 12 cazuri funcționale existente au trecut în JUnit. | Diana și Mirela · compară cele 12 rezultate cu sumele calculate manual și cu regulile din tabelul de decizie. |
+| Evaluarea temei pentru doi membri și adaptarea exercițiului 1 | Specificație, tabele și graf cauză–efect. Cele 12 cazuri funcționale existente au trecut în JUnit. | Diana și Mirela · compară cele 12 rezultate cu sumele calculate manual și cu regulile din tabelul de decizie. |
 | Ex. 2 · Compararea acoperirii pentru cele trei seturi | Rulări separate și verificarea contoarelor JaCoCo din rapoartele XML. | Diana și Mirela · rulează cele trei profiluri separat și compară ramurile acoperite cu 15/16, 16/16 și 14/16. |
-| Ex. 3 · Desenarea grafului și revenirea la eticheta unică 18 din laborator, la cererea utilizatoarei | Desen SVG și PNG, calcul și șase circuite în graful grupat. Verificare prin cod a acoperirii arcelor și a unui arc nou pentru fiecare circuit. | Diana și Mirela · urmărește pasul 18, renumără nodurile și arcele din graful grupat și verifică baza de șase circuite. |
+| Ex. 3 · Desenarea grafului și revenirea la eticheta unică 18, la cererea utilizatoarei | Desen SVG și PNG, calcul și șase circuite în graful grupat. Verificare prin cod a acoperirii arcelor și a unui arc nou pentru fiecare circuit. | Diana și Mirela · urmărește pasul 18, renumără nodurile și arcele din graful grupat și verifică baza de șase circuite. |
 | Ex. 4 · Demonstrarea MC/DC | Perechi de independență și etichete T1–T5. Rulare JUnit separată și verificarea ramurilor în JaCoCo. | Diana și Mirela · rulează cele cinci teste și verifică separat cele patru perechi de independență din tabele. |
 | Ex. 5 · Construirea unui mutant echivalent de ordinul 1 | Schimbarea unui operator, demonstrație și comparație pe 99.006 intrări. | Diana și Mirela · verifică de ce nr rămâne nenegativ și de ce M1 păstrează rezultatul. |
 | Ex. 6 · Alegerea și verificarea a doi mutanți pentru același test | Testul 1789 și contraexemplul 99999. Verificare în rapoartele JUnit pentru original și copiile modificate. | Diana și Mirela · compară originalul, M2 și M3 pentru 1789 și 99999. |
