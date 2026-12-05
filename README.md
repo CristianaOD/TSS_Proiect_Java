@@ -103,7 +103,6 @@ Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele pos
 
 ![Graful cauză–efect. E1 = ¬C1, E2 = C1 ∧ C2, E3 = C1 ∧ ¬C2.](docs/graf-cauza-efect.png)
 
-*Fiecare rând arată cum se obține un efect. Etichetele C1 și C2 se repetă pentru a evita intersectarea săgeților și desemnează aceleași două cauze.*
 
 #### Construirea tabelului de decizie
 
