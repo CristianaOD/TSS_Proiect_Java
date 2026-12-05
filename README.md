@@ -234,7 +234,7 @@ Să se construiască graful orientat al programului, să se calculeze complexita
 
 ### 3a · De la program la graf
 
-Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea posibilă de execuție. Fiecare expresie cu `&&` este reprezentată printr-o singură decizie. În codul de mai jos, numerele din comentariile din stânga identifică pașii din graf. Coloana „Linii Java” din tabel indică pozițiile din fișierul sursă, folosite și în rapoartele JaCoCo de la exercițiul 2.
+Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea posibilă de execuție. Fiecare expresie cu `&&` este reprezentată printr-o singură decizie. În codul de mai jos, numerele din comentariile din stânga identifică pașii din graf.
 
 #### Codul Java cu pașii numerotați
 
@@ -275,64 +275,28 @@ Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea 
 
 În bucla `for`, inițializăm `i = 1` o singură dată. La pasul **3** verificăm condiția `i * i <= n`. Pasul **6** marchează acolada care închide corpul buclei. La sfârșitul fiecărei iterații se execută `i++` din antetul buclei, apoi revenim la pasul **3**.
 
-#### Corespondența dintre cod și graf
-
-| Pași | Linii Java | Operații în ordinea numerotării |
-|---|---|---|
-| 10–13 | 23–26 | Intrare, verificarea intervalului, inițializarea lui `nr` și `sum`, declararea lui `c`. |
-| 14–17 | 27–30 | Testăm `nr > 0`, extragem ultima cifră, o eliminăm din număr și o adunăm la sumă. |
-| 18 | 32 | Apelăm `isPatratPerfect(sum)`. |
-| 1–3 | 4–6 | Intrare în metoda auxiliară, inițializarea lui `gasit` și a lui `i`, testul i² ≤ S. |
-| 4–6 | 7, 8, 10 | Testăm i² = S, incrementăm `gasit` dacă există egalitate și ajungem la sfârșitul corpului buclei. |
-| 7–9 | 11–13 | Testăm `gasit == 1 && n >= 25`, unde n este suma S. Întoarcem `true` (8) sau `false` (9). |
-| 18–20 | 32–34 | Testăm rezultatul apelului și întoarcem DA (19) sau NU (20). |
-| 21–22 | 36, 38 | Mesaj pentru intrare invalidă (21) și ieșire comună (22). |
-
 #### Graful orientat
 
 ![Graful numerotat pe două coloane](docs/graf-laborator.png)
 
-Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))` de la linia 32. Citim aceeași etichetă în două momente.
+Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))`. Citim aceeași etichetă în două momente.
 
 - **La apel**, din 14 coborâm la 18 în stânga și continuăm de la 18 sus în dreapta spre 1.
 - **La întoarcere**, urmăm 8 → 18 → 19 pentru `true` sau 9 → 18 → 20 pentru `false`.
 
 ### 3b · Graful derivat și complexitatea ciclomatică
 
-Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux G cu pașii grupați. Simpla repetare a etichetei 18 nu stabilește complexitatea. Contează cum reprezentăm apelul și întoarcerea.
+Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux G cu pașii grupați.
 
 - Începem la 11, prima decizie după intrarea 10. Grupăm pașii consecutivi 12–13, 15–17 și 1–2.
 - La apel, traseul 14 → 18 → 1–2 devine arcul 14 → 1–2.
 - La întoarcere, decizia de la 7 determină deja răspunsul. Grupăm 8 → 18 → 19 în blocul **DA (8, 19)** și 9 → 18 → 20 în blocul **NU (9, 20)**. Astfel, în G nu numărăm încă o bifurcație la 18.
 
-| Nod în G | Succesorii în G |
-|---|---|
-| 11 | 12–13, 21 |
-| 12–13 | 14 |
-| 14 | 15–17, 1–2 |
-| 15–17 | 14 |
-| 1–2 | 3 |
-| 3 | 4, 7 |
-| 4 | 5, 6 |
-| 5 | 6 |
-| 6 | 3 |
-| 7 | DA, NU |
-| DA | 22 |
-| NU | 22 |
-| 21 | 22 |
-| 22 | – |
+În graful grupat G numărăm **14 noduri**. Cele 5 decizii (11, 14, 3, 4 și 7) au câte două arce de ieșire, alte 8 noduri au câte unul, iar ieșirea 22 nu are niciunul. În total sunt **5 × 2 + 8 = 18 arce**.
 
-Numărăm rândurile și succesorii din tabel. Graful G are **14 noduri** și **18 arce**. Cele 5 noduri de decizie au câte două arce de ieșire, 8 noduri au câte unul, iar nodul 22 nu are niciunul. Obținem 5 × 2 + 8 = 18.
+Închidem graful prin arcul fictiv **22 → 11**. Graful derivat G′ este tare conex și are **19 arce** și **14 noduri**. Complexitatea ciclomatică a programului este rangul ciclomatic al acestui graf.
 
-Adăugăm arcul fictiv **22 → 11** doar pentru calcul, în afara desenului. Acesta închide drumurile de la intrare la ieșire. Graful derivat G′ are **19 arce**, **14 noduri** și este **tare conex**. Din orice nod putem ajunge la ieșirea 22, reveni la 11 prin arcul fictiv și continua spre orice alt nod.
-
-**Complexitatea ciclomatică V(G)** este numărul maxim de circuite liniar independente în G′. În graful deschis G notăm cu n numărul de noduri și cu e numărul de arce. Avem **n = 14** și **e = 18**.
-
-| Calcul | Rezultat |
-|---|---|
-| Rangul ciclomatic al grafului închis G′ | 19 − 14 + 1 = **6** |
-| Formula McCabe aplicată grafului de flux G | V(G) = e − n + 2 = 18 − 14 + 2 = **6** |
-| Verificare prin deciziile binare 11, 14, 3, 4 și 7 | V(G) = număr de decizii binare + 1 = 5 + 1 = **6** |
+**V(G) = (numărul de arce din G′) − (numărul de noduri din G′) + 1 = 19 − 14 + 1 = 6.**
 
 ### 3c · Circuite liniar independente
 
@@ -340,20 +304,20 @@ Un set de circuite este liniar independent dacă niciun vector de arce al unui c
 
 Parantezele delimitează pașii grupați într-un singur nod. Blocul (8, 19) produce DA, iar (9, 20) produce NU.
 
-| Circuit | Succesiunea nodurilor | Arc prezent numai în acest circuit |
-|---|---|---|
-| c1 | 11 → 21 → 22 → 11 | 11 → 21 |
-| c2 | 14 → (15–17) → 14 | 14 → (15–17) |
-| c3 | 3 → 4 → 6 → 3 | 4 → 6 |
-| c4 | 3 → 4 → 5 → 6 → 3 | 4 → 5 |
-| c5 | 11 → (12–13) → 14 → (1–2) → 3 → 7 → (8, 19) → 22 → 11 | 7 → (8, 19) |
-| c6 | 11 → (12–13) → 14 → (1–2) → 3 → 7 → (9, 20) → 22 → 11 | 7 → (9, 20) |
+| Circuit | Succesiunea nodurilor |
+|---|---|
+| c1 | 11 → 21 → 22 → 11 |
+| c2 | 14 → (15–17) → 14 |
+| c3 | 3 → 4 → 6 → 3 |
+| c4 | 3 → 4 → 5 → 6 → 3 |
+| c5 | 11 → (12–13) → 14 → (1–2) → 3 → 7 → (8, 19) → 22 → 11 |
+| c6 | 11 → (12–13) → 14 → (1–2) → 3 → 7 → (9, 20) → 22 → 11 |
 
-**Independență.** Reprezentăm fiecare circuit printr-un vector cu 19 poziții, câte una pentru fiecare arc. Scriem 1 dacă arcul apare și 0 în caz contrar. Pe cele șase poziții din ultima coloană, vectorii formează matricea identitate. Prin urmare sunt liniar independenți. Numărul lor este egal cu rangul ciclomatic, deci formează o bază.
+**Independență.** La nodurile 11, 14, 4 și 7, fiecare circuit din tabel parcurge cel puțin un arc pe care nu îl parcurge niciunul dintre celelalte cinci. Prin urmare, niciun circuit nu poate fi obținut prin combinarea celorlalte.
 
 **Acoperire.** c1, c5 și c6 acoperă împreună 12 arce distincte, inclusiv arcul fictiv. c2 adaugă 2, c3 adaugă 3, iar c4 adaugă 2. În total acoperim **12 + 2 + 3 + 2 = 19 din 19 arce**.
 
-**Legătura cu execuția.** c5 și c6 omit iterațiile buclelor. Pentru o intrare validă ambele bucle se execută cel puțin o dată. De exemplu, pentru `1789` avem S = 25. Urmărim traseul c5 și inserăm c2 de patru ori la nodul 14, apoi c3 de patru ori și c4 o dată la nodul 3. Programul întoarce `DA` și se oprește la 22. Arcul 22 → 11 servește exclusiv calculului pe graf.
+Circuitele c5 și c6 descriu traseele de bază spre DA și NU. La execuție, parcurgem și circuitele buclelor, iar programul se oprește la 22.
 
 ## Exercițiul 4 · Acoperirea MC/DC
 
