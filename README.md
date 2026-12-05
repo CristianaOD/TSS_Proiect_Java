@@ -2,13 +2,15 @@
 
 ## Cerința programului
 
-Se dă un număr întreg `n`. Să se scrie în Java metoda [PatratPerfect.calculeaza(Integer n)](src/main/java/tss/PatratPerfect.java) care verifică dacă suma cifrelor zecimale ale lui `n` este un pătrat perfect de cel puțin 25. Se presupune că argumentul este diferit de `null`.
+Se dă un număr întreg `n`, cuprins între 1000 și 99999 inclusiv. Să se verifice dacă suma cifrelor lui `n` este un pătrat perfect de cel puțin 25.
 
-Metoda întoarce un șir de caractere.
+Programul va întoarce un `String` astfel:
 
 - Dacă n < 1000 sau n > 99999, întoarce `Numarul nu este valid` fără a calcula suma.
 - Dacă 1000 ≤ n ≤ 99999 și suma respectă cerința, întoarce `DA`.
 - Pentru orice alt număr din interval, întoarce `NU`.
+
+Metoda Java [PatratPerfect.calculeaza(Integer n)](src/main/java/tss/PatratPerfect.java) primește un argument diferit de `null`.
 
 Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25, 6² = 36 și 7² = 49 > 45, singurele sume acceptate sunt **25 și 36**.
 
