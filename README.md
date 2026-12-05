@@ -324,26 +324,30 @@ Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux
 
 Numărăm rândurile și succesorii din tabel. Graful G are **14 noduri** și **18 arce**. Cele 5 noduri de decizie au câte două arce de ieșire, 8 noduri au câte unul, iar nodul 22 nu are niciunul. Obținem 5 × 2 + 8 = 18.
 
-Adăugăm arcul fictiv **22 → 11** doar pentru calcul, în afara desenului. Acesta închide drumurile de la intrare la ieșire. Graful derivat G′ are **19 arce**, **14 noduri** și o singură componentă conexă.
+Adăugăm arcul fictiv **22 → 11** doar pentru calcul, în afara desenului. Acesta închide drumurile de la intrare la ieșire. Graful derivat G′ are **19 arce**, **14 noduri** și este **tare conex**. Din orice nod putem ajunge la ieșirea 22, reveni la 11 prin arcul fictiv și continua spre orice alt nod.
+
+**Complexitatea ciclomatică V(G)** este numărul maxim de circuite liniar independente în G′. În graful deschis G notăm cu n numărul de noduri și cu e numărul de arce. Avem **n = 14** și **e = 18**.
 
 | Calcul | Rezultat |
 |---|---|
 | Rangul ciclomatic al grafului închis G′ | 19 − 14 + 1 = **6** |
-| Formula McCabe aplicată grafului de flux G | 18 − 14 + 2 = **6** |
-| Verificare prin deciziile binare 11, 14, 3, 4 și 7 | 5 + 1 = **6** |
+| Formula McCabe aplicată grafului de flux G | V(G) = e − n + 2 = 18 − 14 + 2 = **6** |
+| Verificare prin deciziile binare 11, 14, 3, 4 și 7 | V(G) = număr de decizii binare + 1 = 5 + 1 = **6** |
 
 ### 3c · Circuite liniar independente
 
-În tabel identificăm blocurile 12–13, 15–17 și 1–2 prin primul lor număr. Fiecare circuit se închide în nodul din care pornește.
+Un set de circuite este liniar independent dacă niciun vector de arce al unui circuit nu se poate scrie ca o combinație liniară a celorlalți. Căutăm **V(G) = 6** astfel de circuite.
+
+Parantezele delimitează pașii grupați într-un singur nod. Blocul (8, 19) produce DA, iar (9, 20) produce NU.
 
 | Circuit | Succesiunea nodurilor | Arc prezent numai în acest circuit |
 |---|---|---|
 | c1 | 11 → 21 → 22 → 11 | 11 → 21 |
-| c2 | 14 → 15 → 14 | 14 → 15 |
+| c2 | 14 → (15–17) → 14 | 14 → (15–17) |
 | c3 | 3 → 4 → 6 → 3 | 4 → 6 |
 | c4 | 3 → 4 → 5 → 6 → 3 | 4 → 5 |
-| c5 | 11 → 12 → 14 → 1 → 3 → 7 → DA → 22 → 11 | 7 → DA |
-| c6 | 11 → 12 → 14 → 1 → 3 → 7 → NU → 22 → 11 | 7 → NU |
+| c5 | 11 → (12–13) → 14 → (1–2) → 3 → 7 → (8, 19) → 22 → 11 | 7 → (8, 19) |
+| c6 | 11 → (12–13) → 14 → (1–2) → 3 → 7 → (9, 20) → 22 → 11 | 7 → (9, 20) |
 
 **Independență.** Reprezentăm fiecare circuit printr-un vector cu 19 poziții, câte una pentru fiecare arc. Scriem 1 dacă arcul apare și 0 în caz contrar. Pe cele șase poziții din ultima coloană, vectorii formează matricea identitate. Prin urmare sunt liniar independenți. Numărul lor este egal cu rangul ciclomatic, deci formează o bază.
 
@@ -357,35 +361,56 @@ Să se găsească un set de teste care satisface criteriul *Modified Condition/D
 
 Fiecare decizie și fiecare condiție individuală trebuie să ia ambele valori de adevăr. Pentru a demonstra influența independentă a unei condiții, alegem două teste în care se schimbă atât valoarea ei, cât și rezultatul deciziei, iar celelalte condiții ale aceleiași decizii își păstrează valoarea logică.
 
-Pentru o conjuncție de două condiții alegem combinațiile **(1, 1), (1, 0), (0, 1)**. Comparăm prima combinație cu fiecare dintre celelalte două. Păstrăm notația C1–C4 de la exercițiul 2.
-
-În tabele, 1 înseamnă adevărat și 0 fals. **1\*** înseamnă că predicatul este adevărat pentru datele testului, dar Java nu îl evaluează, deoarece primul operand al lui `&&` este fals. La exercițiul 2 am marcat aceeași situație cu „–”.
+Păstrăm notația C1–C4 și D1–D2 de la exercițiul 2. În tabele, `true` înseamnă adevărat și `false` înseamnă fals. Asteriscul marchează valoarea dedusă din date pentru al doilea operand al lui `&&`. Java omite evaluarea lui când primul operand este fals.
 
 ### 4a · Verificarea intervalului la nodul 11
 
+**Instrucțiunea analizată** este `if (n >= 1000 && n <= 99999)`.
+
 Condițiile individuale sunt C1 = `n >= 1000` și C2 = `n <= 99999`. Decizia D1 = C1 ∧ C2 stabilește dacă se calculează suma cifrelor.
+
+Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 1000 și peste 99999. Celelalte trei combinații dau următoarele cazuri MC/DC.
 
 | Test | n | C1 | C2 | D1 |
 |---|---:|---:|---:|---:|
-| T3 | 1699 | 1 | 1 | 1 |
-| T2 | 100000 | 1 | 0 | 0 |
-| T1 | 999 | 0 | 1* | 0 |
+| T3 | 1699 | true | true | true |
+| T2 | 100000 | true | false | false |
+| T1 | 999 | false | true\* | false |
 
-- **C1, perechea T3–T1.** Ambele numere sunt cel mult 99999. Numai 999 este sub 1000, deci D1 trece de la 1 la 0.
-- **C2, perechea T3–T2.** Ambele numere sunt cel puțin 1000. Numai 100000 depășește 99999, deci D1 trece de la 1 la 0.
+- **C1, perechea T3–T1.** Ambele numere sunt cel mult 99999. Numai 999 este sub 1000, deci D1 trece de la true la false.
+- **C2, perechea T3–T2.** Ambele numere sunt cel puțin 1000. Numai 100000 depășește 99999, deci D1 trece de la true la false.
 
 ### 4b · Verificarea sumei la nodul 7
 
+**Instrucțiunea analizată** este `if (gasit == 1 && n >= 25)`.
+
 În `isPatratPerfect`, parametrul `n` este suma S. Condițiile sunt C3 = `gasit == 1` (S este pătrat perfect) și C4 = `n >= 25` (S ≥ 25). Decizia D2 = C3 ∧ C4 stabilește rezultatul metodei auxiliare. T1 și T2 nu ajung la acest nod.
+
+#### Criterii de acoperire pentru D2
+
+1. **Instrucțiuni.** Executăm ambele instrucțiuni de întoarcere. T3 ajunge la `return true`, iar T4 la `return false`.
+2. **Decizie.** Cerem ca D2 să ia ambele valori. T3 și T4 sunt suficiente, deși în ambele C3 este adevărată.
+3. **Condiții.** Fiecare condiție trebuie evaluată atât ca adevărată, cât și ca falsă. Pentru C3 folosim T3 și T5. Pentru C4 folosim T3 și T4.
+4. **Decizie și condiții.** Verificăm împreună ambele valori ale lui D2 și ale fiecărei condiții. T3, T4 și T5 îndeplinesc aceste cerințe.
+5. **Condiții multiple.** Enumerăm toate combinațiile logice posibile. Pentru D2 există patru. Tabelul arată și ce operand omite Java.
+
+| D2 | C3 | C4 | Intrare | S |
+|---|---|---|---:|---:|
+| true | true | true | 1699 | 25 |
+| false | true | false | 1000 | 1 |
+| false | false | true\* | 1899 | 27 |
+| false | false | false\* | 1001 | 2 |
+
+**6. Acoperire modificată a condițiilor și deciziei (MC/DC).** Pornim de la (true, true). Schimbăm pe rând câte o condiție și verificăm că D2 devine falsă. Din (false, false), schimbarea unei singure condiții lasă D2 falsă. De aceea, 1001 ilustrează a patra combinație și rămâne în afara setului MC/DC.
 
 | Test | n inițial | S | C3 | C4 | D2 |
 |---|---:|---:|---:|---:|---:|
-| T3 | 1699 | 25 | 1 | 1 | 1 |
-| T4 | 1000 | 1 | 1 | 0 | 0 |
-| T5 | 1899 | 27 | 0 | 1* | 0 |
+| T3 | 1699 | 25 | true | true | true |
+| T4 | 1000 | 1 | true | false | false |
+| T5 | 1899 | 27 | false | true\* | false |
 
-- **C3, perechea T3–T5.** Ambele sume sunt cel puțin 25. Suma 25 este 5², iar 27 este între 5² și 6². D2 trece de la 1 la 0.
-- **C4, perechea T3–T4.** Ambele sume sunt pătrate perfecte (5² și 1²). Numai 1 este sub prag. D2 trece de la 1 la 0.
+- **C3, perechea T3–T5.** Ambele sume sunt cel puțin 25. Suma 25 este 5², iar 27 este între 5² și 6². D2 trece de la true la false.
+- **C4, perechea T3–T4.** Ambele sume sunt pătrate perfecte (5² și 1²). Numai 1 este sub prag. D2 trece de la true la false.
 
 ### 4c · Deciziile cu o singură condiție
 
@@ -410,7 +435,7 @@ Pentru fiecare dintre cele patru decizii simple din cod, condiția determină si
 
 **Cinci intrări sunt suficiente și necesare.** D1 cere două intrări invalide distincte, una de fiecare parte a intervalului. D2 cere trei combinații distincte și se evaluează o singură dată pentru fiecare intrare validă. T3 servește drept caz adevărat pentru ambele decizii. Setul acoperă și intrarea și ieșirea din ambele metode.
 
-Rulăm separat [McdcTest.java](src/test/java/tss/McdcTest.java) cu `mvn -Pmcdc verify`. JUnit verifică ieșirile, iar [JaCoCo](docs/jacoco/mcdc.md) raportează acoperirea ramurilor. Demonstrația MC/DC se bazează pe perechile de mai sus și pe verificarea deciziilor simple.
+Am rulat separat clasa `McdcTest` cu `mvn -Pmcdc verify`. Cele 5 teste au trecut, iar JaCoCo a raportat 16/16 ramuri acoperite. Demonstrația MC/DC se bazează pe perechile de independență și pe verificarea deciziilor simple.
 
 ## Exercițiul 5 · Mutant echivalent de ordinul 1
 
