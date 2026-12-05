@@ -17,6 +17,7 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 ## Exercițiul 1 · Testare funcțională
 
 Date de intrare: n
+
 Date de ieșire: `Numarul nu este valid` / `DA` / `NU`
 
 ### 1a · [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
@@ -35,7 +36,7 @@ Date de ieșire: `Numarul nu este valid` / `DA` / `NU`
 
 #### Clasele de echivalență finale
 
-Perechea (N, I) descrie toate intrările din clasa N care produc ieșirea I. Împărțim N₁ în două clase după suma cifrelor S. Păstrăm N₂ și N₃ separat, deoarece încalcă limite diferite, chiar dacă produc același mesaj. Alegem câte un reprezentant pentru fiecare clasă finală.
+Perechea (N, I) descrie toate intrările din clasa N care produc ieșirea I. Împărțim N₁ în două clase după suma cifrelor S. Păstrăm N₂ și N₃ separat, deoarece încalcă limite diferite, chiar dacă produc același mesaj. 
 
 | Clasă și pereche | Condiție | Reprezentant n | S | Ieșire așteptată |
 |---|---|---:|---:|---|
@@ -62,7 +63,7 @@ Verificăm fiecare limită inclusă și vecinul ei din afara intervalului. Niciu
 
 ### 1c · [Graf cauză–efect](src/test/java/tss/CauzaEfectTest.java)
 
-Aici C1 și C2 desemnează cauze. C1 arată că n este valid. C2 grupează cele două proprietăți ale sumei și este adevărată dacă S este pătrat perfect și S ≥ 25.
+Aici C1 și C2 sunt cauze. C1 arată că n este valid. C2 grupează cele două proprietăți ale sumei și este adevărată dacă S este pătrat perfect și S ≥ 25.
 
 ```mermaid
 flowchart LR
