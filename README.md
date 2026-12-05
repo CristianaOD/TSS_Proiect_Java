@@ -101,14 +101,9 @@ Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele pos
 | R2 | `C1 AND C2 → E2` | Numărul este valid și suma respectă cerința |
 | R3 | `C1 AND NOT C2 → E3` | Numărul este valid, dar suma nu respectă cerința |
 
-```mermaid
-flowchart LR
-    C1 --> A[NEGARE] --> E1["E1 · Numarul nu este valid"]
-    C1 --> B[ȘI] --> E2["E2 · DA"]
-    C2 --> B
-    C1 --> D[ȘI] --> E3["E3 · NU"]
-    C2 --> F[NEGARE] --> D
-```
+![Graful cauză–efect. E1 = ¬C1, E2 = C1 ∧ C2, E3 = C1 ∧ ¬C2.](docs/graf-cauza-efect.png)
+
+*Fiecare rând arată cum se obține un efect. Etichetele C1 și C2 se repetă pentru a evita intersectarea săgeților și desemnează aceleași două cauze.*
 
 #### Construirea tabelului de decizie
 
