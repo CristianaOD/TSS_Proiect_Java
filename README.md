@@ -10,8 +10,6 @@ Programul va întoarce un `String` astfel:
 - Dacă 1000 ≤ n ≤ 99999 și suma respectă cerința, întoarce `DA`.
 - Pentru orice alt număr din interval, întoarce `NU`.
 
-**?** Presupunem că argumentul metodei Java [PatratPerfect.calculeaza(Integer n)](src/main/java/tss/PatratPerfect.java) este diferit de `null`.
-
 Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25, 6² = 36 și 7² = 49 > 45, singurele sume acceptate sunt **25 și 36**.
 
 ## Exercițiul 1 · Testare funcțională
@@ -97,6 +95,7 @@ Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele pos
 | R3 | `C1 AND NOT C2 → E3` | Numărul este valid, dar suma nu respectă cerința |
 
 ![Graful cauză–efect. E1 = ¬C1, E2 = C1 ∧ C2, E3 = C1 ∧ ¬C2.](docs/graf-cauza-efect.png)
+<img width="614" height="456" alt="image" src="https://github.com/user-attachments/assets/1242fe73-4d90-495f-a673-1b50c4aebf30" />
 
 
 #### Construirea tabelului de decizie
