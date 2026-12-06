@@ -119,9 +119,9 @@ Alocăm cinci rânduri celor două cauze și celor trei efecte. Pentru fiecare e
 
 ## Exercițiul 2. Acoperirea codului
 
-Să se măsoare separat acoperirea obținută de fiecare set de la exercițiul 1 și să se compare rezultatele.
+Să se măsoare separat acoperirea obținută de fiecare set de la exercițiul 1 și să se compare și să se comenteze rezultatele.
 
-Am ales tool-ul pentru code coverage Jacoco. Pentru fiecare indicator calculăm procentul ca **100 × numărul de elemente acoperite / numărul total de elemente**, folosind contoarele din `jacoco.xml`.
+Am măsurat acoperirea cu JaCoCo. Am rulat separat cele trei profiluri Maven (`echivalenta`, `frontiera` și `cauza-efect`), fiecare cu propriul raport. Pentru fiecare indicator calculăm procentul ca **100 × numărul de elemente acoperite / numărul total de elemente**, folosind contoarele din `jacoco.xml`.
 
 ### Condiții individuale și decizii
 
@@ -131,8 +131,6 @@ Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și r
 |---|---|---|---|
 | `calculeaza` | C1 = n ≥ 1000 | C2 = n ≤ 99999 | D1 = C1 ∧ C2 |
 | `isPatratPerfect` | C3 = `gasit == 1` | C4 = S ≥ 25 | D2 = C3 ∧ C4 |
-
-**??** Fiecare metodă are 8 ramuri în JaCoCo. Patru corespund celor două condiții din decizia compusă. Celelalte patru corespund continuării sau opririi buclei și celor două rezultate ale testului simplu (`isPatratPerfect(sum)`, respectiv `i * i == n`). Tabelele urmăresc deciziile compuse, unde apar toate diferențele dintre seturi.
 
 ### 2a · Clase de echivalență
 
@@ -176,20 +174,24 @@ Rapoartele de mai jos indică **elemente acoperite / total**. Numărul de linii 
 | `isPatratPerfect` | 7/7 | 43/43 | 7/8 | 8/8 | 7/8 |
 | Constructor implicit | 0/1 | 0/3 | – | – | – |
 
+**De ce apare constructorul implicit?** Clasa nu declară un constructor, așa că compilatorul Java generează unul fără parametri. Testele apelează metoda statică `PatratPerfect.calculeaza(n)` fără să creeze un obiect cu `new PatratPerfect()`. JaCoCo include totuși constructorul în totalul clasei. Îi atribuie o linie și trei instrucțiuni, toate neexecutate. Constructorul nu are ramuri.
+
 ### Acoperirea ramurilor pe linii de cod
 
-Tabelul cuprinde toate cele șase linii din clasa `PatratPerfect` la care JaCoCo înregistrează ramuri. Pe liniile 6, 7 și 11, `n` reprezintă suma cifrelor. Pe linia 24, `n` este numărul de intrare.
+În fiecare metodă, JaCoCo numără **8 ramuri**. Cele două comparații legate prin `&&` au câte două rezultate (adevărat sau fals), deci 4 ramuri. Bucla are 2 (continuare sau ieșire), iar celălalt `if` are 2. În total, cele două metode au **16 ramuri**.
+
+În tabel, **n** este numărul de intrare, **S** este suma cifrelor, iar **nr** este partea din număr rămasă de prelucrat. În cod, suma se numește `sum` în `calculeaza` și `n` în `isPatratPerfect`. Folosim S pentru ambele denumiri. Numerele liniilor și valorile acoperirii sunt cele din raportul JaCoCo.
 
 | Linie | Condiție evaluată | 1a | 1b | 1c |
 |---:|---|---:|---:|---:|
-| 6 | `i * i <= n` | 2/2 | 2/2 | 2/2 |
-| 7 | `i * i == n` | 2/2 | 2/2 | 2/2 |
-| 11 | `gasit == 1 && n >= 25` | 3/4 | 4/4 | 3/4 |
+| 6 | `i * i <= S` | 2/2 | 2/2 | 2/2 |
+| 7 | `i * i == S` | 2/2 | 2/2 | 2/2 |
+| 11 | `gasit == 1 && S >= 25` | 3/4 | 4/4 | 3/4 |
 | 24 | `n >= 1000 && n <= 99999` | 4/4 | 4/4 | 3/4 |
 | 27 | `nr > 0` | 2/2 | 2/2 | 2/2 |
-| 32 | `isPatratPerfect(sum)` | 2/2 | 2/2 | 2/2 |
+| 32 | `isPatratPerfect(S)` | 2/2 | 2/2 | 2/2 |
 
-### Compararea rezultatelor pentru clasa PatratPerfect
+### Compararea și comentarea rezultatelor pentru clasa PatratPerfect
 
 | Set | Linii | Instrucțiuni | Ramuri |
 |---|---:|---:|---:|
@@ -197,9 +199,15 @@ Tabelul cuprinde toate cele șase linii din clasa `PatratPerfect` la care JaCoCo
 | Valori de frontieră | 17/18 (94,44%) | 87/90 (96,67%) | 16/16 (100%) |
 | Graf cauză–efect | 17/18 (94,44%) | 87/90 (96,67%) | 14/16 (87,50%) |
 
-Cele trei seturi execută toate cele 17 linii ale metodelor. Linia neacoperită din raportul clasei aparține constructorului implicit, deoarece metoda testată este statică. Constructorul conține și cele 3 instrucțiuni neexecutate. Dacă luăm doar cele două metode, fiecare set acoperă 17/17 linii și 87/87 instrucțiuni.
+**Linii și instrucțiuni.** Cele trei seturi au aceeași acoperire. În cele două metode fiecare set execută 17/17 linii și 87/87 instrucțiuni. Diferența față de totalul clasei provine integral din constructorul implicit.
 
-În toate cele trei seturi, D1 și D2 iau atât valoarea 0, cât și valoarea 1. Totuși, o decizie cu `&&` poate fi falsă din două motive diferite. Numai setul de frontieră le verifică pe amândouă pentru fiecare decizie și atinge 16/16 ramuri. Concluzia privește reprezentanții aleși la exercițiul 1. Criteriul MC/DC se verifică separat la punctul 4.
+**Ramuri.** Toate seturile produc ambele rezultate pentru D1 și D2, dar diferă prin motivele pentru care o decizie devine falsă.
+
+- **1a · 15/16.** Ambele sume testate sunt pătrate perfecte. Lipsește ramura în care `gasit == 1` este falsă.
+- **1b · 16/16.** Testăm ambele limite din exterior și trei sume diferite pentru intrările valide. Suma 1 este pătrat perfect sub prag, 45 nu este pătrat perfect, iar 25 îndeplinește ambele condiții.
+- **1c · 14/16.** Obținem toate cele trei ieșiri, dar lipsesc un număr peste 99999 și o sumă care este pătrat perfect sub 25.
+
+Dintre seturile alese, **doar 1b acoperă toate ramurile**. Executarea tuturor liniilor celor două metode și obținerea tuturor ieșirilor nu garantează parcurgerea fiecărei ramuri.
 
 ## Exercițiul 3 · Graful orientat și complexitatea ciclomatică
 
