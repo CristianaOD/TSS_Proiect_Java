@@ -127,14 +127,16 @@ Am măsurat acoperirea cu JaCoCo. Am rulat separat cele trei profiluri Maven (`e
 
 Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și rezultatul deciziei din care face parte. În tabele, 1 înseamnă adevărat, 0 fals și „–” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
 
+În `calculeaza`, `n` este numărul de intrare, iar `sum` este suma cifrelor. Acestea sunt și primele două coloane din tabelele 2a–2c. La apelul `isPatratPerfect(sum)`, metoda auxiliară primește suma în parametrul său `n`. Prin urmare, C4 verifică pragul sumei.
+
 | Metodă | Prima condiție | A doua condiție | Decizie |
 |---|---|---|---|
-| `calculeaza` | C1 = n ≥ 1000 | C2 = n ≤ 99999 | D1 = C1 ∧ C2 |
-| `isPatratPerfect` | C3 = `gasit == 1` | C4 = S ≥ 25 | D2 = C3 ∧ C4 |
+| `calculeaza` | C1 = `n >= 1000` | C2 = `n <= 99999` | D1 = C1 ∧ C2 |
+| `isPatratPerfect` | C3 = `gasit == 1` | C4 = `n >= 25` | D2 = C3 ∧ C4 |
 
 ### 2a · Clase de echivalență
 
-| n | S | C1 | C2 | D1 | C3 | C4 | D2 |
+| `n` | `sum` | C1 | C2 | D1 | C3 | C4 | D2 |
 |---:|---:|---|---|---|---|---|---|
 | 1789 | 25 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 1233 | 9 | 1 | 1 | 1 | 1 | 0 | 0 |
@@ -144,7 +146,7 @@ Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și r
 
 ### 2b · Valori de frontieră
 
-| n | S | C1 | C2 | D1 | C3 | C4 | D2 |
+| `n` | `sum` | C1 | C2 | D1 | C3 | C4 | D2 |
 |---:|---:|---|---|---|---|---|---|
 | 999 | – | 0 | – | 0 | – | – | – |
 | 1000 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |
@@ -155,7 +157,7 @@ Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și r
 
 ### 2c · Graf cauză–efect
 
-| n | S | C1 | C2 | D1 | C3 | C4 | D2 |
+| `n` | `sum` | C1 | C2 | D1 | C3 | C4 | D2 |
 |---:|---:|---|---|---|---|---|---|
 | 43 | – | 0 | – | 0 | – | – | – |
 | 9999 | 36 | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -180,16 +182,16 @@ Rapoartele de mai jos indică **elemente acoperite / total**. Numărul de linii 
 
 În fiecare metodă, JaCoCo numără **8 ramuri**. Cele două comparații legate prin `&&` au câte două rezultate (adevărat sau fals), deci 4 ramuri. Bucla are 2 (continuare sau ieșire), iar celălalt `if` are 2. În total, cele două metode au **16 ramuri**.
 
-În tabel, **n** este numărul de intrare, **S** este suma cifrelor, iar **nr** este partea din număr rămasă de prelucrat. În cod, suma se numește `sum` în `calculeaza` și `n` în `isPatratPerfect`. Folosim S pentru ambele denumiri. Numerele liniilor și valorile acoperirii sunt cele din raportul JaCoCo.
+Pe liniile 6, 7 și 11 din `isPatratPerfect`, `n` este suma cifrelor. Pe liniile 24, 27 și 32 din `calculeaza`, `n` este intrarea, `nr` este partea rămasă de prelucrat, iar `sum` este suma calculată.
 
 | Linie | Condiție evaluată | 1a | 1b | 1c |
 |---:|---|---:|---:|---:|
-| 6 | `i * i <= S` | 2/2 | 2/2 | 2/2 |
-| 7 | `i * i == S` | 2/2 | 2/2 | 2/2 |
-| 11 | `gasit == 1 && S >= 25` | 3/4 | 4/4 | 3/4 |
+| 6 | `i * i <= n` | 2/2 | 2/2 | 2/2 |
+| 7 | `i * i == n` | 2/2 | 2/2 | 2/2 |
+| 11 | `gasit == 1 && n >= 25` | 3/4 | 4/4 | 3/4 |
 | 24 | `n >= 1000 && n <= 99999` | 4/4 | 4/4 | 3/4 |
 | 27 | `nr > 0` | 2/2 | 2/2 | 2/2 |
-| 32 | `isPatratPerfect(S)` | 2/2 | 2/2 | 2/2 |
+| 32 | `isPatratPerfect(sum)` | 2/2 | 2/2 | 2/2 |
 
 ### Compararea și comentarea rezultatelor pentru clasa PatratPerfect
 
