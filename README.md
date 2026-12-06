@@ -277,6 +277,8 @@ Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))
 
 ### 3b · Graful derivat și complexitatea ciclomatică
 
+**Complexitatea ciclomatică V(G)** arată câte drumuri liniar independente formează o bază a grafului de flux al programului.
+
 Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux G cu pașii grupați.
 
 - Începem la 11, prima decizie după intrarea 10. Grupăm pașii consecutivi 12–13, 15–17 și 1–2.
@@ -285,13 +287,13 @@ Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux
 
 În graful grupat G numărăm **14 noduri**. Cele 5 decizii (11, 14, 3, 4 și 7) au câte două arce de ieșire, alte 8 noduri au câte unul, iar ieșirea 22 nu are niciunul. În total sunt **5 × 2 + 8 = 18 arce**.
 
-Închidem graful prin arcul fictiv **22 → 11**. Graful derivat G′ este tare conex și are **19 arce** și **14 noduri**. Complexitatea ciclomatică a programului este rangul ciclomatic al acestui graf.
+Obținem **graful derivat G′** adăugând arcul fictiv **22 → 11**, de la ieșire la intrare. Graful devine **tare conex**, adică din orice nod putem ajunge în orice alt nod urmând sensul săgeților. G′ are **19 arce** și **14 noduri**.
 
 **V(G) = (numărul de arce din G′) − (numărul de noduri din G′) + 1 = 19 − 14 + 1 = 6.**
 
 ### 3c · Circuite liniar independente
 
-Un set de circuite este liniar independent dacă niciun vector de arce al unui circuit nu se poate scrie ca o combinație liniară a celorlalți. Căutăm **V(G) = 6** astfel de circuite.
+**Un set de circuite este liniar independent** dacă niciun circuit din set nu poate fi obținut printr-o combinație liniară a celorlalte. Numărul maxim de astfel de circuite în graful derivat este **V(G) = 6**.
 
 Parantezele delimitează pașii grupați într-un singur nod. Blocul (8, 19) produce DA, iar (9, 20) produce NU.
 
