@@ -12,13 +12,13 @@ Programul va întoarce un `String` astfel:
 
 Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25, 6² = 36 și 7² = 49 > 45, singurele sume acceptate sunt **25 și 36**.
 
-## Exercițiul 1 · Testare funcțională
+## Exercițiul 1. Testare funcțională
 
 **Date de intrare** - numărul întreg `n`.
 
 **Date de ieșire** - `Numarul nu este valid`, `DA` sau `NU`.
 
-### 1a · [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
+### 1a. [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
 
 #### Clasele intrărilor
 
@@ -52,7 +52,7 @@ Partiționarea în clase de echivalență grupează intrările pentru care se ap
 
 **Exemplu cu ieșirea NU.** Pentru 1233, suma este 1 + 2 + 3 + 3 = 9 = 3². Deși este pătrat perfect, suma este sub pragul de 25.
 
-### 1b · [Analiza valorilor de frontieră](src/test/java/tss/ValoriFrontieraTest.java)
+### 1b. [Analiza valorilor de frontieră](src/test/java/tss/ValoriFrontieraTest.java)
 
 Verifică dacă programul acceptă sau respinge corect valorile de la capetele intervalului. 
 
@@ -71,7 +71,7 @@ Frontieră: pentru fiecare limită inclusă alegem și vecinul ei din afara inte
 | Imediat peste maxim | 100000 | – | Numarul nu este valid |
 | Pragul sumei | 1699 | 25 | DA |
 
-### 1c · [Graf cauză–efect](src/test/java/tss/CauzaEfectTest.java)
+### 1c. [Graf cauză–efect](src/test/java/tss/CauzaEfectTest.java)
 
 Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele posibile (efectele). Din aceste legături construim un tabel de decizie și alegem o intrare pentru fiecare regulă.
 
@@ -117,32 +117,22 @@ Alocăm cinci rânduri celor două cauze și celor trei efecte. Pentru fiecare e
 | Input | 43 | 9999 | 1899 |
 | Output | Numarul nu este valid | DA | NU |
 
-## Exercițiul 2 · Acoperirea codului
+## Exercițiul 2. Acoperirea codului
 
 Să se măsoare separat acoperirea obținută de fiecare set de la exercițiul 1 și să se compare rezultatele.
 
-### Rularea și măsurarea
-
-Rulăm fiecare set funcțional separat pentru a măsura contribuția lui. Fiecare profil scrie propriul fișier de execuție și propriul raport.
-
-```sh
-mvn -Pechivalenta verify
-mvn -Pfrontiera verify
-mvn -Pcauza-efect verify
-```
-
-Fiecare profil selectează o singură clasă JUnit. JaCoCo folosește `append=false`, deci datele unei rulări anterioare nu se adaugă la cele curente. Pentru fiecare indicator calculăm procentul ca **100 × numărul de elemente acoperite / numărul total de elemente**, folosind contoarele din `jacoco.xml`.
+Am ales tool-ul pentru code coverage Jacoco. Pentru fiecare indicator calculăm procentul ca **100 × numărul de elemente acoperite / numărul total de elemente**, folosind contoarele din `jacoco.xml`.
 
 ### Condiții individuale și decizii
 
-Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și rezultatul deciziei din care face parte. În metoda auxiliară, parametrul `n` reprezintă suma S. În tabele, 1 înseamnă adevărat, 0 fals și „–” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
+Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și rezultatul deciziei din care face parte. În tabele, 1 înseamnă adevărat, 0 fals și „–” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
 
 | Metodă | Prima condiție | A doua condiție | Decizie |
 |---|---|---|---|
 | `calculeaza` | C1 = n ≥ 1000 | C2 = n ≤ 99999 | D1 = C1 ∧ C2 |
 | `isPatratPerfect` | C3 = `gasit == 1` | C4 = S ≥ 25 | D2 = C3 ∧ C4 |
 
-Fiecare metodă are 8 ramuri în JaCoCo. Patru corespund celor două condiții din decizia compusă. Celelalte patru corespund continuării sau opririi buclei și celor două rezultate ale testului simplu (`isPatratPerfect(sum)`, respectiv `i * i == n`). Tabelele urmăresc deciziile compuse, unde apar toate diferențele dintre seturi.
+**??** Fiecare metodă are 8 ramuri în JaCoCo. Patru corespund celor două condiții din decizia compusă. Celelalte patru corespund continuării sau opririi buclei și celor două rezultate ale testului simplu (`isPatratPerfect(sum)`, respectiv `i * i == n`). Tabelele urmăresc deciziile compuse, unde apar toate diferențele dintre seturi.
 
 ### 2a · Clase de echivalență
 
@@ -153,7 +143,6 @@ Fiecare metodă are 8 ramuri în JaCoCo. Patru corespund celor două condiții d
 | 27 | – | 0 | – | 0 | – | – | – |
 | 102000 | – | 1 | 0 | 0 | – | – | – |
 
-Cele două intrări valide au sumele 25 și 9. Ambele sunt pătrate perfecte, așa că lipsește rezultatul fals al condiției `gasit == 1`.
 
 ### 2b · Valori de frontieră
 
@@ -165,7 +154,6 @@ Cele două intrări valide au sumele 25 și 9. Ambele sunt pătrate perfecte, a�
 | 100000 | – | 1 | 0 | 0 | – | – | – |
 | 1699 | 25 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-Intrările 999 și 100000 sunt respinse la verificarea unor limite diferite. Intrările valide cu sumele 1, 45 și 25 acoperă toate ramurile din verificarea proprietății. Toate cele patru condiții iau ambele valori.
 
 ### 2c · Graf cauză–efect
 
@@ -175,11 +163,10 @@ Intrările 999 și 100000 sunt respinse la verificarea unor limite diferite. Int
 | 9999 | 36 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 1899 | 27 | 1 | 1 | 1 | 0 | – | 0 |
 
-Intrarea invalidă 43 oprește verificarea la limita inferioară. Setul nu testează nici respingerea unei valori peste limita superioară, nici un pătrat perfect sub prag. Lipsesc C2 = 0 și C4 = 0.
 
 ### Rezultatele JaCoCo pe metode
 
-O instrucțiune este o operație din codul compilat Java. O linie de sursă este acoperită dacă se execută cel puțin o instrucțiune asociată ei. Pentru ramuri, JaCoCo numără separat căile de execuție parcurse la fiecare bifurcație.
+O instrucțiune este o operație din codul compilat Java. O linie de sursă este acoperită dacă se execută cel puțin o instrucțiune asociată ei.
 
 Rapoartele de mai jos indică **elemente acoperite / total**. Numărul de linii și de instrucțiuni acoperite este identic în cele trei rulări. Ultimele trei coloane arată ramurile acoperite separat de seturile de echivalență (1a), de frontieră (1b) și cauză–efect (1c). Semnul „–” indică absența ramurilor.
 
