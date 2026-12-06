@@ -20,6 +20,10 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 
 ### 1a. [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
 
+Pe baza cerintelor programului, sa se genereze date de test folosind a) equivalence 
+partitioning b) boundary value analysis si c) cause-effect graphing. Sa se implementeze 
+testele obtinute folosind JUnit (sau similar pentru alt limbaj de programare).  
+
 #### Clasele intrărilor
 
 - **N₁** = {n ∈ ℤ | 1000 ≤ n ≤ 99999}, numere valide
@@ -94,7 +98,6 @@ Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele pos
 | R2 | `C1 AND C2 → E2` | Numărul este valid și suma respectă cerința |
 | R3 | `C1 AND NOT C2 → E3` | Numărul este valid, dar suma nu respectă cerința |
 
-![Graful cauză–efect. E1 = ¬C1, E2 = C1 ∧ C2, E3 = C1 ∧ ¬C2.](docs/graf-cauza-efect.png)
 <img width="597" height="424" alt="image" src="https://github.com/user-attachments/assets/59b91220-6d86-4b35-b9d3-9111318939cd" />
 
 
@@ -119,7 +122,10 @@ Alocăm cinci rânduri celor două cauze și celor trei efecte. Pentru fiecare e
 
 ## Exercițiul 2. Acoperirea codului
 
-Să se măsoare separat acoperirea obținută de fiecare set de la exercițiul 1 și să se compare și să se comenteze rezultatele.
+Sa se stabileasca nivelul de acoperire realizat de fiecare dintre seturile de teste de la 1) 
+a), b) si c), rulat separat (nu cumulat cu celelalte seturi), folosind unul dintre utilitarele 
+de code coverage prezentate in [6]. Sa se compare si sa se comenteze rezultatele obtinute 
+de cele trei seturi de teste.
 
 Am măsurat acoperirea cu JaCoCo. Am rulat separat cele trei profiluri Maven (`echivalenta`, `frontiera` și `cauza-efect`), fiecare cu propriul raport. Pentru fiecare indicator calculăm procentul ca **100 × numărul de elemente acoperite / numărul total de elemente**, folosind contoarele din `jacoco.xml`.
 
@@ -134,7 +140,7 @@ Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și r
 | `calculeaza` | C1 = `n >= 1000` | C2 = `n <= 99999` | D1 = C1 ∧ C2 |
 | `isPatratPerfect` | C3 = `gasit == 1` | C4 = `n >= 25` | D2 = C3 ∧ C4 |
 
-### 2a · Clase de echivalență
+### 2a. Clase de echivalență
 
 | `n` | `sum` | C1 | C2 | D1 | C3 | C4 | D2 |
 |---:|---:|---|---|---|---|---|---|
@@ -144,7 +150,7 @@ Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și r
 | 102000 | – | 1 | 0 | 0 | – | – | – |
 
 
-### 2b · Valori de frontieră
+### 2b. Valori de frontieră
 
 | `n` | `sum` | C1 | C2 | D1 | C3 | C4 | D2 |
 |---:|---:|---|---|---|---|---|---|
@@ -155,7 +161,7 @@ Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și r
 | 1699 | 25 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 
-### 2c · Graf cauză–efect
+### 2c. Graf cauză–efect
 
 | `n` | `sum` | C1 | C2 | D1 | C3 | C4 | D2 |
 |---:|---:|---|---|---|---|---|---|
@@ -211,13 +217,15 @@ Pe liniile 6, 7 și 11 din `isPatratPerfect`, `n` este suma cifrelor. Pe liniile
 
 Dintre seturile alese, **doar 1b acoperă toate ramurile**. Executarea tuturor liniilor celor două metode și obținerea tuturor ieșirilor nu garantează parcurgerea fiecărei ramuri.
 
-## Exercițiul 3 · Graful orientat și complexitatea ciclomatică
+## Exercițiul 3. Graful orientat și complexitatea ciclomatică
 
-Să se construiască graful orientat al programului, să se calculeze complexitatea ciclomatică a grafului derivat și să se identifice un set de circuite liniar independente care acoperă toate arcele.
+Sa se transforme programul intr-un graf orientat si sa se calculeze complexitatea 
+ciclomatica a circuitului derivat din acesta. Sa se identifice un set de circuite linear 
+independente care acopera toate arcele grafului.
 
 ### 3a · De la program la graf
 
-Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea posibilă de execuție. Fiecare expresie cu `&&` este reprezentată printr-o singură decizie. În codul de mai jos, numerele din comentariile din stânga identifică pașii din graf.
+Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea posibilă de execuție. Fiecare expresie cu && este reprezentată printr-o singură decizie. În codul de mai jos, numerele din comentariile din stânga identifică pașii din graf. 
 
 #### Codul Java cu pașii numerotați
 
@@ -230,8 +238,8 @@ Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea 
 /*  3   */         for (int i = 1; i * i <= n; i++) {
 /*  4   */             if (i * i == n) {
 /*  5   */                 gasit++;
-                       }
-/*  6   */         }
+/*  6   */             }
+        }
 /*  7   */         if (gasit == 1 && n >= 25)
 /*  8   */             return true;
 /*  9   */         else return false;
