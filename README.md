@@ -16,11 +16,9 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 
 ## Exercițiul 1 · Testare funcțională
 
-**Date de intrare** — numărul întreg `n`.
+**Date de intrare** - numărul întreg `n`.
 
-**Date de ieșire** — `Numarul nu este valid`, `DA` sau `NU`.
-
-În testarea funcțională alegem intrările și stabilim ieșirile așteptate pornind de la cerința programului. Folosim trei tehnici pentru a construi seturile de teste. În JUnit comparăm rezultatul fiecărui apel cu șirul așteptat. Semnul „–” indică o valoare neevaluată.
+**Date de ieșire** - `Numarul nu este valid`, `DA` sau `NU`.
 
 ### 1a · [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
 
@@ -40,14 +38,10 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 
 Partiționarea în clase de echivalență grupează intrările pentru care se aplică aceeași regulă și se așteaptă aceeași ieșire. Separăm N₂ și N₃ deoarece încalcă limite diferite, chiar dacă produc același mesaj.
 
-**?** Alegem câte un reprezentant din fiecare clasă.
-
-- **C₁** = {n ∈ N₁ | ieșirea este I₁}. Suma este 25 sau 36. Alegem n = 1789.
-- **C₂** = {n ∈ N₁ | ieșirea este I₂}. Suma nu este nici 25, nici 36. Alegem n = 1233.
-- **C₃** = {n ∈ N₂ | ieșirea este I₃}. Alegem n = 27.
-- **C₄** = {n ∈ N₃ | ieșirea este I₃}. Alegem n = 102000.
-
-#### Teste JUnit pentru clasele de echivalență
+- **C₁** = {n ∈ N₁ | ieșirea este I₁}. Suma este 25 sau 36. Alegem n = 1789
+- **C₂** = {n ∈ N₁ | ieșirea este I₂}. Suma nu este nici 25, nici 36. Alegem n = 1233
+- **C₃** = {n ∈ N₂ | ieșirea este I₃}. Alegem n = 27
+- **C₄** = {n ∈ N₃ | ieșirea este I₃}. Alegem n = 102000
 
 | Clasă | n | S | Ieșire așteptată |
 |---|---:|---:|---|
@@ -62,13 +56,14 @@ Partiționarea în clase de echivalență grupează intrările pentru care se ap
 
 ### 1b · [Analiza valorilor de frontieră](src/test/java/tss/ValoriFrontieraTest.java)
 
-Verifică dacă programul acceptă sau respinge corect valorile de la capetele intervalului. Intrarea este numărul întreg `n`. Pentru fiecare limită inclusă alegem și vecinul ei din afara intervalului.
+Verifică dacă programul acceptă sau respinge corect valorile de la capetele intervalului. 
 
-- **Limita inferioară** - 999 și 1000.
-- **Limita superioară** - 99999 și 100000.
-- **Caz special inclus în teste** - 1699 are suma 25. Verificăm astfel că pragul sumei este inclus și obținem `DA`.
+Intrarea: numărul întreg `n`. 
+Frontieră: pentru fiecare limită inclusă alegem și vecinul ei din afara intervalului.
 
-#### Teste JUnit pentru valorile de frontieră
+- **Limita inferioară** - 999 și 1000
+- **Limita superioară** - 99999 și 100000
+- **Caz special inclus în teste** - 1699 are suma 25. Verificăm astfel că pragul sumei este inclus și obținem `DA`
 
 | Alegere | n | S | Ieșire |
 |---|---:|---:|---|
@@ -119,11 +114,8 @@ Alocăm cinci rânduri celor două cauze și celor trei efecte. Pentru fiecare e
 | E1 = ¬C1 | 1 | 0 | 0 |
 | E2 = C1 ∧ C2 | 0 | 1 | 0 |
 | E3 = C1 ∧ ¬C2 | 0 | 0 | 1 |
-| n | 43 | 9999 | 1899 |
-| S | – | 36 | 27 |
-| Ieșire | Numarul nu este valid | DA | NU |
-
-Pentru 9999 verificăm al doilea pătrat acceptat, 36. Pentru 1899, suma depășește pragul, dar 25 < 27 < 36, deci nu este pătrat perfect.
+| Input | 43 | 9999 | 1899 |
+| Output | Numarul nu este valid | DA | NU |
 
 ## Exercițiul 2 · Acoperirea codului
 
