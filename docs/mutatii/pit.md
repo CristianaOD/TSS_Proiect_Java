@@ -43,4 +43,4 @@ Scorul brut este procentul mutanților detectați din totalul generat. Numărăm
 | isPatratPerfect | 12 | 58 | BooleanFalseReturnValsMutator | replaced Boolean return with False for tss/PatratPerfect::isPatratPerfect | U | U | U | U | U |
 | isPatratPerfect | 13 | 64 | BooleanTrueReturnValsMutator | replaced Boolean return with True for tss/PatratPerfect::isPatratPerfect | U | U | U | U | U |
 
-[Explicații și comparație](../../README.md#7d--influența-operatorilor-și-a-testelor) · [Arhiva rapoartelor originale](rapoarte.zip)
+[Explicații și comparație](../../README.md#7d-influența-operatorilor-și-a-testelor) · [Arhiva rapoartelor originale](rapoarte.zip)

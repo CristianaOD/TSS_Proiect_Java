@@ -2,7 +2,7 @@
 
 ## Punctul 5 Mutant echivalent de ordinul 1
 
-[01-echivalent.patch](01-echivalent.patch) înlocuiește doar operatorul `>` cu `!=` în condiția `while (nr > 0)`. La fiecare evaluare, `nr` este nenegativ. [Demonstrația și verificarea](../README.md#exercițiul-5--mutant-echivalent-de-ordinul-1) se află în rezolvarea exercițiului 5.
+[01-echivalent.patch](01-echivalent.patch) înlocuiește doar operatorul `>` cu `!=` în condiția `while (nr > 0)`. La fiecare evaluare, `nr` este nenegativ. [Demonstrația și verificarea](../README.md#exercițiul-5-mutant-echivalent-de-ordinul-1) se află în rezolvarea exercițiului 5.
 
 ## Punctul 6 Mutanți neechivalenți
 
@@ -29,4 +29,4 @@ Pentru reproducere în PowerShell, din directorul proiectului, indică directoru
 
 Parametrul `-JUnitConsoleJar` acceptă și o listă de căi către arhivele locale JUnit Jupiter 5.12.2, JUnit Platform 1.12.2 (inclusiv launcher), OpenTest4J și API Guardian. Această opțiune a fost folosită la rularea offline.
 
-[Scoruri, comparație și demonstrațiile de echivalență](../README.md#exercițiul-7--testarea-prin-mutații-cu-pit-și-major)
+[Scoruri, comparație și demonstrațiile de echivalență](../README.md#exercițiul-7-testarea-prin-mutații-cu-pit-și-major)

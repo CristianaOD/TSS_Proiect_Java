@@ -14,15 +14,13 @@ Notăm suma cu S. Pentru numerele valide, 1 ≤ S ≤ 5 × 9 = 45. Cum 5² = 25,
 
 ## Exercițiul 1. Testare funcțională
 
+Pe baza cerintelor programului, sa se genereze date de test folosind a) equivalence partitioning b) boundary value analysis si c) cause-effect graphing. Sa se implementeze testele obtinute folosind JUnit (sau similar pentru alt limbaj de programare).
+
 **Date de intrare** - numărul întreg `n`.
 
 **Date de ieșire** - `Numarul nu este valid`, `DA` sau `NU`.
 
 ### 1a. [Clase de echivalență](src/test/java/tss/ClaseEchivalentaTest.java)
-
-Pe baza cerintelor programului, sa se genereze date de test folosind a) equivalence 
-partitioning b) boundary value analysis si c) cause-effect graphing. Sa se implementeze 
-testele obtinute folosind JUnit (sau similar pentru alt limbaj de programare).  
 
 #### Clasele intrărilor
 
@@ -122,10 +120,7 @@ Alocăm cinci rânduri celor două cauze și celor trei efecte. Pentru fiecare e
 
 ## Exercițiul 2. Acoperirea codului
 
-Sa se stabileasca nivelul de acoperire realizat de fiecare dintre seturile de teste de la 1) 
-a), b) si c), rulat separat (nu cumulat cu celelalte seturi), folosind unul dintre utilitarele 
-de code coverage prezentate in [6]. Sa se compare si sa se comenteze rezultatele obtinute 
-de cele trei seturi de teste.
+Sa se stabileasca nivelul de acoperire realizat de fiecare dintre seturile de teste de la 1) a), b) si c), rulat separat (nu cumulat cu celelalte seturi), folosind unul dintre utilitarele de code coverage prezentate in [6]. Sa se compare si sa se comenteze rezultatele obtinute de cele trei seturi de teste.
 
 Am măsurat acoperirea cu JaCoCo. Am rulat separat cele trei profiluri Maven (`echivalenta`, `frontiera` și `cauza-efect`), fiecare cu propriul raport. Pentru fiecare indicator calculăm procentul ca **100 × numărul de elemente acoperite / numărul total de elemente**, folosind contoarele din `jacoco.xml`.
 
@@ -220,11 +215,9 @@ Dintre seturile alese, **doar 1b acoperă toate ramurile**. Executarea tuturor l
 
 ## Exercițiul 3. Graful orientat și complexitatea ciclomatică
 
-Sa se transforme programul intr-un graf orientat si sa se calculeze complexitatea 
-ciclomatica a circuitului derivat din acesta. Sa se identifice un set de circuite linear 
-independente care acopera toate arcele grafului.
+Sa se transforme programul intr-un graf orientat si sa se calculeze complexitatea ciclomatica a circuitului derivat din acesta. Sa se identifice un set de circuite liniar independente care acopera toate arcele grafului.
 
-### 3a · De la program la graf
+### 3a. De la program la graf
 
 Numerotăm pașii algoritmului și îi legăm prin săgeți care arată ordinea posibilă de execuție. Fiecare expresie cu && este reprezentată printr-o singură decizie. În codul de mai jos, numerele din comentariile din stânga identifică pașii din graf. 
 
@@ -276,7 +269,7 @@ Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))
 - **La apel**, din 14 coborâm la 18 în stânga și continuăm de la 18 sus în dreapta spre 1.
 - **La întoarcere**, urmăm 8 → 18 → 19 pentru `true` sau 9 → 18 → 20 pentru `false`.
 
-### 3b · Graful derivat și complexitatea ciclomatică
+### 3b. Graful derivat și complexitatea ciclomatică
 
 **Complexitatea ciclomatică V(G)** arată câte drumuri liniar independente formează o bază a grafului de flux al programului.
 
@@ -299,7 +292,7 @@ Obținem **graful derivat G′** adăugând arcul fictiv **22 → 11**, de la ie
 
 **V(G) = (numărul de arce din G′) − (numărul de noduri din G′) + 1 = 19 − 14 + 1 = 6.**
 
-### 3c · Circuite liniar independente
+### 3c. Circuite liniar independente
 
 **Un set de circuite este liniar independent** dacă niciun circuit din set nu poate fi obținut printr-o combinație liniară a celorlalte. Numărul maxim de astfel de circuite în graful derivat este **V(G) = 6**.
 
@@ -320,15 +313,15 @@ Parantezele delimitează pașii grupați într-un singur nod. Blocul (8, 19) pro
 
 Circuitele c5 și c6 descriu traseele de bază spre DA și NU. La execuție, parcurgem și circuitele buclelor, iar programul se oprește la 22.
 
-## Exercițiul 4 · Acoperirea MC/DC
+## Exercițiul 4. Acoperirea MC/DC
 
-Să se găsească un set de teste care satisface criteriul *Modified Condition/Decision Coverage* (MC/DC) pentru programul reprezentat la exercițiul 3.
+Sa se gaseasca un set de teste care satisface criteriul modified condition/decision coverage (MC/DC).
 
 Fiecare decizie și fiecare condiție individuală trebuie să ia ambele valori de adevăr. Pentru a demonstra influența independentă a unei condiții, alegem două teste în care se schimbă atât valoarea ei, cât și rezultatul deciziei, iar celelalte condiții ale aceleiași decizii își păstrează valoarea logică.
 
 Păstrăm notația C1-C4 și D1-D2 de la exercițiul 2. În tabele, `true` înseamnă adevărat și `false` înseamnă fals. Asteriscul marchează valoarea dedusă din date pentru al doilea operand al lui `&&`. Java omite evaluarea lui când primul operand este fals.
 
-### 4a · Verificarea intervalului la nodul 11
+### 4a. Verificarea intervalului la nodul 11
 
 **Instrucțiunea analizată** este `if (n >= 1000 && n <= 99999)`.
 
@@ -345,7 +338,7 @@ Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 
 - **C1, perechea T3-T1.** Ambele numere sunt cel mult 99999. Numai 999 este sub 1000, deci D1 trece de la true la false.
 - **C2, perechea T3-T2.** Ambele numere sunt cel puțin 1000. Numai 100000 depășește 99999, deci D1 trece de la true la false.
 
-### 4b · Verificarea sumei la nodul 7
+### 4b. Verificarea sumei la nodul 7
 
 **Instrucțiunea analizată** este `if (gasit == 1 && n >= 25)`.
 
@@ -377,7 +370,7 @@ Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 
 - **C3, perechea T3-T5.** Ambele sume sunt cel puțin 25. Suma 25 este 5², iar 27 este între 5² și 6². D2 trece de la true la false.
 - **C4, perechea T3-T4.** Ambele sume sunt pătrate perfecte (5² și 1²). Numai 1 este sub prag. D2 trece de la true la false.
 
-### 4c · Deciziile cu o singură condiție
+### 4c. Deciziile cu o singură condiție
 
 Pentru fiecare dintre cele patru decizii simple din cod, condiția determină singură rezultatul. Verificăm și rezultatul apelului de la 18, reprezentat în graful grupat prin blocurile DA și NU. În bucle, cele două valori pot apărea în aceeași execuție.
 
@@ -388,7 +381,7 @@ Pentru fiecare dintre cele patru decizii simple din cod, condiția determină si
 | 4 · i² = S | T3, i = 5 | T3, i = 1 |
 | 18 · rezultatul apelului | T3, `true` | T4, `false` |
 
-### 4d · Setul final de teste JUnit
+### 4d. Setul final de teste JUnit
 
 | Test | Intrare | Ieșire așteptată |
 |---|---:|---|
@@ -402,11 +395,11 @@ Pentru fiecare dintre cele patru decizii simple din cod, condiția determină si
 
 Am rulat separat clasa `McdcTest` cu `mvn -Pmcdc verify`. Cele 5 teste au trecut, iar JaCoCo a raportat 16/16 ramuri acoperite. Demonstrația MC/DC se bazează pe perechile de independență și pe verificarea deciziilor simple.
 
-## Exercițiul 5 · Mutant echivalent de ordinul 1
+## Exercițiul 5. Mutant echivalent de ordinul 1
 
-Să se scrie un mutant de ordinul 1 al programului și să se demonstreze că este echivalent cu originalul.
+Sa se scrie un mutant de ordinul 1 echivalent al programului.
 
-### 5a · Mutația
+### 5a. Mutația
 
 La nodul 14 din graf, în metoda `calculeaza`, înlocuim o singură apariție a operatorului `>` cu `!=`. Prin urmare, mutantul M1 este de ordinul 1. [Fișierul de modificare pentru M1](mutanti/01-echivalent.patch) păstrează mutația separat de sursa originală.
 
@@ -415,7 +408,7 @@ La nodul 14 din graf, în metoda `calculeaza`, înlocuim o singură apariție a 
 + while (nr != 0) {
 ```
 
-### 5b · Demonstrația echivalenței
+### 5b. Demonstrația echivalenței
 
 | Valoarea lui nr | Originalul, nr > 0 | M1, nr ≠ 0 | Se poate ajunge aici? |
 |---|---|---|---|
@@ -431,7 +424,7 @@ De exemplu, pentru 1789, valorile succesive ale lui nr sunt 1789 → 178 → 17 
 
 **Niciun test din domeniul specificat nu poate ucide M1** prin compararea ieșirilor, deoarece singurul caz în care condițiile diferă este imposibil la nodul 14.
 
-### 5c · Verificarea prin execuție
+### 5c. Verificarea prin execuție
 
 Am aplicat modificarea pe o copie temporară și am compilat separat originalul și mutantul. Pentru fiecare intrare am comparat ambele rezultate cu specificația, calculând independent suma din reprezentarea zecimală și verificând dacă este 25 sau 36.
 
@@ -442,15 +435,15 @@ Am aplicat modificarea pe o copie temporară și am compilat separat originalul 
 
 Verificarea este exhaustivă pe intervalul valid. Pentru toate celelalte intrări întregi, echivalența rezultă din verificarea intervalului, care precedă bucla.
 
-## Exercițiul 6 · Doi mutanți neechivalenți
+## Exercițiul 6. Doi mutanți neechivalenți
 
-Să se aleagă un test de la exercițiul 1 sau 4 și să se construiască doi mutanți neechivalenți. Același test trebuie să îl ucidă pe primul și să îl lase în viață pe al doilea.
+Pentru unul dintre cazurile de testare de la punctele 1 sau 4 sa se scrie un mutant ne-echivalent al programului care sa fie omorat de catre test si un mutant ne-echivalent care sa nu fie omorat de catre test.
 
-### 6a · Testul ales
+### 6a. Testul ales
 
 Folosim primul caz din [ClaseEchivalentaTest](src/test/java/tss/ClaseEchivalentaTest.java), de la exercițiul 1a. Pentru `n = 1789`, suma este 1 + 7 + 8 + 9 = 25 = 5². Rezultatul așteptat este `DA`. Un test ucide mutantul dacă trece pe original și eșuează pe mutant.
 
-### 6b · M2 este ucis de testul ales
+### 6b. M2 este ucis de testul ales
 
 La nodul 7, în `isPatratPerfect`, parametrul `n` reprezintă **suma cifrelor**. [M2](mutanti/02-ucis-la-1789.patch) schimbă un singur operator.
 
@@ -461,7 +454,7 @@ La nodul 7, în `isPatratPerfect`, parametrul `n` reprezintă **suma cifrelor**.
 
 Pentru 1789, `gasit == 1` este adevărat. În original, 25 ≥ 25 este adevărat. În M2, 25 > 25 este fals. M2 întoarce `NU`, deci testul îl ucide și demonstrează că este neechivalent.
 
-### 6c · M3 supraviețuiește testului ales
+### 6c. M3 supraviețuiește testului ales
 
 La nodul 11, în `calculeaza`, parametrul `n` reprezintă **numărul de intrare**. [M3](mutanti/03-supravietuitor-la-1789.patch) schimbă un singur operator.
 
@@ -472,7 +465,7 @@ La nodul 11, în `calculeaza`, parametrul `n` reprezintă **numărul de intrare*
 
 Pentru 1789, ambele variante acceptă numărul și întorc `DA`. Pentru a demonstra neechivalența lui M3, alegem suplimentar `99999` din [ValoriFrontieraTest](src/test/java/tss/ValoriFrontieraTest.java), exercițiul 1b. Originalul acceptă numărul și întoarce `NU`, deoarece 45 nu este pătrat perfect. M3 respinge numărul înainte să calculeze suma.
 
-### 6d · Verificare cu JUnit
+### 6d. Verificare cu JUnit
 
 | Intrare | Original | M2 | M3 |
 |---:|---|---|---|
@@ -487,9 +480,9 @@ mvn "-Dtest=ClaseEchivalentaTest,ValoriFrontieraTest" "-Djacoco.skip=true" test
 
 Cele două clase conțin 9 cazuri. Pe original trec toate. Pe M2 eșuează 1789 și 1699, ambele cu suma 25. Pe M3 eșuează doar 99999. Eșecurile de aserțiune pe copiile modificate sunt așteptate. Verdictul cerut la exercițiul 6 se stabilește numai pe rândul pentru **1789**.
 
-## Exercițiul 7 · Testarea prin mutații cu PIT și Major
+## Exercițiul 7. Testarea prin mutații cu PIT și Major
 
-Să se genereze automat mutanți cu două instrumente, să se calculeze scorurile pentru testele de la exercițiile 1 și 4 și să se explice diferențele dintre rezultate.
+Sa se foloseasca doua mutation tools pentru a genera mutantii programului implementat. Pentru fiecare dintre aceste utilitare, sa se calculeze mutation scores pentru testele de la punctele 1 si 4. Sa se explice eventualele diferente dintre scoruri, inclusiv diferentele care provin din operatorii de mutatie diferiti folositi de cele doua unelte.
 
 Pornim în ambele cazuri de la clasa originală. Păstrăm testele și rezultatele așteptate. Comparăm cele 12 cazuri de la exercițiul 1 cu cele 5 cazuri MC/DC de la exercițiul 4. Analizăm și fiecare set funcțional separat.
 
@@ -501,7 +494,7 @@ Pornim în ambele cazuri de la clasa originală. Păstrăm testele și rezultate
 
 Primele două documente se citesc direct pe GitHub. Pentru varianta interactivă PIT, descarcă arhiva cu **Download raw file**, extrage tot conținutul și deschide `PIT/functionala/index.html` sau `PIT/mcdc/index.html`. Fișierele Major sunt în folderul `Major` din arhivă. Documentele reflectă rulările descrise mai jos și nu se actualizează automat.
 
-### 7a · PIT
+### 7a. PIT
 
 PIT 1.18.2 generează mutanți pentru clasa `tss.PatratPerfect`. Comanda dezactivează JaCoCo pe durata mutațiilor pentru a păstra măsurătorile de acoperire ale programului original.
 
@@ -525,11 +518,11 @@ Rapoartele HTML și XML se găsesc în `target/pit-reports/<profil>/`.
 
 Scorul raportat de PIT include mutantul cu timp depășit. Mutantul înlocuiește `nr > 0` cu `nr >= 0`, astfel că împărțirea repetată a lui zero la 10 nu mai poate opri bucla. Frontierele 1000 și 99999 detectează mutațiile care scot capetele din interval, iar cazul 1699 detectează înlocuirea lui `>= 25` cu `> 25`.
 
-### 7b · Major
+### 7b. Major
 
 Folosim Major 3.0.1 cu configurația `all.mml.bin`, JDK 11 și JUnit 5. [Scriptul PowerShell](tools/ruleaza-major.ps1) compilează sursa cu pluginul Major. [Programul de rulare](tools/RuleazaMajor.java) activează fiecare mutant într-un proces separat și înregistrează rezultatul fiecărui set. [Instrucțiuni de reproducere](mutanti/README.md#punctul-7-rularea-major).
 
-### 7c · Calculul scorurilor
+### 7c. Calculul scorurilor
 
 Scorul brut este numărul mutanților detectați împărțit la numărul mutanților generați. Numărul detectat include mutanții care provoacă un eșec și mutanții care depășesc limita de timp. PIT a avut un timeout per set, iar Major a avut șapte per set. Setul funcțional reunit detectează un mutant dacă îl detectează cel puțin unul dintre seturile de la punctul 1.
 
@@ -541,7 +534,7 @@ Scorul brut este numărul mutanților detectați împărțit la numărul mutanț
 | Punctul 1 reunit | 24/24 (100,00%) | 46/52 (88,46%) | 46/47 (97,87%) |
 | Punctul 4 MC/DC | 23/24 (95,83%) | 44/52 (84,62%) | 44/47 (93,62%) |
 
-### 7d · Influența operatorilor și a testelor
+### 7d. Influența operatorilor și a testelor
 
 PIT a generat 24 de mutanți asupra bytecode-ului, inclusiv deplasarea granițelor condițiilor, negarea condițiilor, înlocuirea operațiilor aritmetice și înlocuirea valorilor de retur. Major a generat 52 de mutanți asupra sursei prin înlocuirea operatorilor aritmetici (AOR, 20), logici (COR, 10) și relaționali (ROR, 19), precum și ștergerea unor instrucțiuni (STD, 3). De exemplu, mutantul Major 18 (ROR) înlocuiește `n >= 25` cu `n == 25`. Din seturile rulate, numai cel derivat din graful cauză-efect îl detectează prin `9999`, a cărui sumă este 36. Acest mutant nu apare în configurația PIT rulată. [Documentația Major](https://mutation-testing.org/docs.html)
 

@@ -71,4 +71,4 @@ Scorul brut este procentul mutanților detectați din totalul generat. Numărăm
 | 51 | 32 | COR | `isPatratPerfect(sum)` → `false` | U | U | U | U | U |
 | 52 | 32 | COR | `isPatratPerfect(sum)` → `true` | U | U | U | U | U |
 
-[Explicații și comparație](../../README.md#7d--influența-operatorilor-și-a-testelor) · [Arhiva rapoartelor originale](rapoarte.zip)
+[Explicații și comparație](../../README.md#7d-influența-operatorilor-și-a-testelor) · [Arhiva rapoartelor originale](rapoarte.zip)
