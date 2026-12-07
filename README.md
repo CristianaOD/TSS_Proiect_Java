@@ -81,14 +81,14 @@ Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele pos
 
 #### Cauze
 
-- **C1** — `n` este valid, adică 1000 ≤ n ≤ 99999
-- **C2** — `n` satisface cerința: suma cifrelor lui `n` este un pătrat perfect mai mare sau egal cu 25. Pentru o intrare validă, suma trebuie să fie 25 sau 36
+- **C1** - `n` este valid, adică 1000 ≤ n ≤ 99999
+- **C2** - `n` satisface cerința: suma cifrelor lui `n` este un pătrat perfect mai mare sau egal cu 25. Pentru o intrare validă, suma trebuie să fie 25 sau 36
 
 #### Efecte
 
-- **E1** — mesajul de eroare `Numarul nu este valid`
-- **E2** — răspunsul `DA`
-- **E3** — răspunsul `NU`
+- **E1** - mesajul de eroare `Numarul nu este valid`
+- **E2** - răspunsul `DA`
+- **E3** - răspunsul `NU`
 
 #### Legăturile dintre cauze și efecte
 
