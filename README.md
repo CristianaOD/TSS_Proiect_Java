@@ -342,28 +342,11 @@ Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 
 
 **Instrucțiunea analizată** este `if (gasit == 1 && n >= 25)`.
 
-În `isPatratPerfect`, parametrul `n` este suma S. Condițiile sunt C3 = `gasit == 1` (S este pătrat perfect) și C4 = `n >= 25` (S ≥ 25). Decizia D2 = C3 ∧ C4 stabilește rezultatul metodei auxiliare. T1 și T2 nu ajung la acest nod.
+În `calculeaza`, suma cifrelor se numește `sum`. Apelul `isPatratPerfect(sum)` transmite suma parametrului `n` al metodei auxiliare. Astfel, C3 = `gasit == 1` verifică dacă suma este pătrat perfect, iar C4 = `n >= 25` verifică pragul. Decizia este D2 = C3 ∧ C4.
 
-Pentru a construi testele MC/DC, alegem mai întâi o sumă pentru care ambele condiții sunt adevărate, S = 25. Apoi schimbăm pe rând câte o proprietate. Cu S = 27 păstrăm pragul îndeplinit și schimbăm C3. Cu S = 1 păstrăm proprietatea de pătrat perfect și schimbăm C4. La final alegem numere valide ale căror cifre dau aceste sume.
+Alegem `sum = 25` pentru cazul în care ambele condiții sunt adevărate. Pentru fiecare pereche MC/DC schimbăm câte o condiție și urmărim rezultatul deciziei.
 
-#### Criterii de acoperire pentru D2
-
-1. **Instrucțiuni.** Executăm ambele instrucțiuni de întoarcere. T3 ajunge la `return true`, iar T4 la `return false`.
-2. **Decizie.** Cerem ca D2 să ia ambele valori. T3 și T4 sunt suficiente, deși în ambele C3 este adevărată.
-3. **Condiții.** Fiecare condiție trebuie evaluată atât ca adevărată, cât și ca falsă. Pentru C3 folosim T3 și T5. Pentru C4 folosim T3 și T4.
-4. **Decizie și condiții.** Verificăm împreună ambele valori ale lui D2 și ale fiecărei condiții. T3, T4 și T5 îndeplinesc aceste cerințe.
-5. **Condiții multiple.** Enumerăm toate cele patru combinații logice. Coloana „C4 din sumă” arată valoarea comparației S ≥ 25, iar „C4 la execuție” arată dacă Java a evaluat-o și ce rezultat a obținut.
-
-| Intrare | S | C3 | C4 din sumă | C4 la execuție | D2 |
-|---:|---:|---|---|---|---|
-| 1699 | 25 | true | true | true | true |
-| 1000 | 1 | true | false | false | false |
-| 1899 | 27 | false | true | - | false |
-| 1001 | 2 | false | false | - | false |
-
-**6. Acoperire modificată a condițiilor și deciziei (MC/DC).** Pornim de la (true, true). Schimbăm pe rând câte o condiție și verificăm că D2 devine falsă. Din (false, false), schimbarea unei singure condiții lasă D2 falsă. De aceea, 1001 ilustrează a patra combinație și rămâne în afara setului MC/DC.
-
-| Test | n inițial | S | C3 | C4 | D2 |
+| Test | `n` inițial | `sum` | C3 | C4 | D2 |
 |---|---:|---:|---:|---:|---:|
 | T3 | 1699 | 25 | true | true | true |
 | T4 | 1000 | 1 | true | false | false |
@@ -372,6 +355,8 @@ Pentru a construi testele MC/DC, alegem mai întâi o sumă pentru care ambele c
 - **C3, perechea T3-T5.** Ambele sume sunt cel puțin 25. Suma 25 este 5², iar 27 este între 5² și 6². D2 trece de la true la false.
 - **C4, perechea T3-T4.** Ambele sume sunt pătrate perfecte (5² și 1²). Numai 1 este sub prag. D2 trece de la true la false.
 
+La D2, combinația logică `(false, false)` este posibilă. Pentru intrarea 1001, `sum = 2` este sub prag și se află între 1² și 2². Pornind din această combinație, schimbarea unei singure condiții în `true` păstrează rezultatul `false`. Cele două perechi de mai sus demonstrează deja influența independentă a condițiilor.
+
 ### 4c. Deciziile cu o singură condiție
 
 Pentru fiecare dintre cele patru decizii simple din cod, condiția determină singură rezultatul. Verificăm și rezultatul apelului de la 18, reprezentat în graful grupat prin blocurile DA și NU. În bucle, cele două valori pot apărea în aceeași execuție.
@@ -379,8 +364,8 @@ Pentru fiecare dintre cele patru decizii simple din cod, condiția determină si
 | Nod și condiție | Exemplu pentru adevărat | Exemplu pentru fals |
 |---|---|---|
 | 14 · `nr > 0` | T3, la început, nr = 1699 | T3, după patru iterații, nr = 0 |
-| 3 · i² ≤ S | T3, i = 5, 25 ≤ 25 | T3, i = 6, 36 > 25 |
-| 4 · i² = S | T3, i = 5 | T3, i = 1 |
+| 3 · `i * i <= n` | T3, i = 5, 25 ≤ 25 | T3, i = 6, 36 > 25 |
+| 4 · `i * i == n` | T3, i = 5 | T3, i = 1 |
 | 18 · rezultatul apelului | T3, `true` | T4, `false` |
 
 ### 4d. Setul final de teste JUnit
@@ -395,7 +380,21 @@ Pentru fiecare dintre cele patru decizii simple din cod, condiția determină si
 
 **Cinci intrări sunt suficiente și necesare.** D1 cere două intrări invalide distincte, una de fiecare parte a intervalului. D2 cere trei combinații distincte și se evaluează o singură dată pentru fiecare intrare validă. T3 servește drept caz adevărat pentru ambele decizii. Setul acoperă și intrarea și ieșirea din ambele metode.
 
-Am rulat separat clasa `McdcTest` cu `mvn -Pmcdc verify`. Cele 5 teste au trecut, iar JaCoCo a raportat 16/16 ramuri acoperite. Demonstrația MC/DC se bazează pe perechile de independență și pe verificarea deciziilor simple.
+#### Rezultatele rulării
+
+Comanda `mvn -Pmcdc verify` rulează clasa `McdcTest`. Rezumatul generat de Maven Surefire pentru testele JUnit apare mai jos.
+
+```text
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.221 s -- in tss.McdcTest
+```
+
+**JaCoCo, pachetul `tss`.** Rândul Total indică 0 ramuri ratate din 16.
+
+![Tabelul JaCoCo pentru pachetul tss, profilul mcdc](docs/jacoco/mcdc-pachet.png)
+
+**JaCoCo, clasa `PatratPerfect`.** Coloana de acoperire a ramurilor indică 100% pentru ambele metode. Perechile de teste de la 4a și 4b arată cum influențează fiecare condiție decizia, iar 4c acoperă deciziile simple.
+
+![Tabelul JaCoCo pentru metodele clasei PatratPerfect, profilul mcdc](docs/jacoco/mcdc-clasa.png)
 
 ## Exercițiul 5. Mutant echivalent de ordinul 1
 
