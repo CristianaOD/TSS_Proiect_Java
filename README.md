@@ -285,7 +285,15 @@ Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux
 - La apel, traseul 14 → 18 → 1–2 devine arcul 14 → 1–2.
 - La întoarcere, decizia de la 7 determină deja răspunsul. Grupăm 8 → 18 → 19 în blocul **DA (8, 19)** și 9 → 18 → 20 în blocul **NU (9, 20)**. Astfel, în G nu numărăm încă o bifurcație la 18.
 
-În graful grupat G numărăm **14 noduri**. Cele 5 decizii (11, 14, 3, 4 și 7) au câte două arce de ieșire, alte 8 noduri au câte unul, iar ieșirea 22 nu are niciunul. În total sunt **5 × 2 + 8 = 18 arce**.
+Fiecare bloc dintre paranteze reprezintă un singur nod. Inventarul complet al grafului G cuprinde atât aceste blocuri, cât și pașii păstrați individual.
+
+| Tip de nod | Nodurile din G | Număr de noduri | Arce care pleacă din fiecare |
+|---|---|---:|---:|
+| Decizie | 11, 14, 3, 4, 7 | 5 | 2 |
+| Pas cu o singură continuare | (12–13), (15–17), (1–2), 5, 6, (8, 19), (9, 20), 21 | 8 | 1 |
+| Ieșire | 22 | 1 | 0 |
+
+În total, G are **5 + 8 + 1 = 14 noduri** și **5 × 2 + 8 × 1 + 1 × 0 = 18 arce**.
 
 Obținem **graful derivat G′** adăugând arcul fictiv **22 → 11**, de la ieșire la intrare. Graful devine **tare conex**, adică din orice nod putem ajunge în orice alt nod urmând sensul săgeților. G′ are **19 arce** și **14 noduri**.
 
