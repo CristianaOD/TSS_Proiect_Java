@@ -579,39 +579,17 @@ Comanda compilează proiectul și rulează cele 17 cazuri JUnit, dintre care 12 
 
 ## Utilizarea instrumentelor AI
 
-| Instrument și scop | Solicitare și rezultat | Verificare |
-|---|---|---|
-| ChatGPT, pentru specificație și testare funcțională | Formularea unei probleme cu două metode. La solicitările utilizatoarei, soluția a fost adaptată la suma cifrelor, pragul 25 și mesajul de eroare din ultimul `else`. | Rularea celor trei seturi JUnit separat și verificarea valorilor așteptate. |
-| ChatGPT, pentru proiect și documentație | Separarea documentației Word de codul Java și completarea proiectului cu testele structurale, configurarea acoperirii și testarea de mutație. | Rulare Maven cu 17 cazuri și verificarea rapoartelor JaCoCo și PIT. |
+Am folosit ChatGPT/Codex pentru explicații suplimentare și pentru a documenta rezultatele testelor. La formularea cerinței, instrumentul a propus pragul de **25** pentru suma cifrelor. Am păstrat această valoare în condiția de acceptare a unui pătrat perfect.
 
-### Lucrul în proiect cu ChatGPT / Codex
+La exercițiul 2, am cerut ajutor pentru organizarea datelor din rapoartele JaCoCo într-un tabel comparativ și pentru formularea concluziilor. AI a explicat, de exemplu, de ce cele trei seturi de teste acoperă aceleași linii de cod, dar un număr diferit de ramuri.
 
-Tabelul consemnează solicitările și verificările efectuate de asistent în această etapă. Ultima coloană propune verificări pentru echipă. Stadiul lor este **neconfirmat**. Consemnăm rezultatele personale în fișa de mai jos.
+La exercițiul 4, AI a propus cum să organizăm tabelele MC/DC și cum să alegem perechile de teste care arată influența fiecărei condiții asupra deciziei. La cererea noastră, în tabele apare semnul `-` pentru o condiție pe care Java o omite la evaluarea expresiei `&&`.
 
-| Scop și solicitare | Rezultat și verificare efectuată de asistent | Verificare propusă pentru echipă |
-|---|---|---|
-| Evaluarea temei pentru doi membri și adaptarea exercițiului 1 | Specificație, tabele și graf cauză-efect. Cele 12 cazuri funcționale existente au trecut în JUnit. | Diana și Mirela · compară cele 12 rezultate cu sumele calculate manual și cu regulile din tabelul de decizie. |
-| Ex. 2 · Compararea acoperirii pentru cele trei seturi | Rulări separate și verificarea contoarelor JaCoCo din rapoartele XML. | Diana și Mirela · rulează cele trei profiluri separat și compară ramurile acoperite cu 15/16, 16/16 și 14/16. |
-| Ex. 3 · Desenarea grafului și revenirea la eticheta unică 18, la cererea utilizatoarei | Desen SVG și PNG, calcul și șase circuite în graful grupat. Verificare prin cod a acoperirii arcelor și a unui arc nou pentru fiecare circuit. | Diana și Mirela · urmărește pasul 18, renumără nodurile și arcele din graful grupat și verifică baza de șase circuite. |
-| Ex. 4 · Demonstrarea MC/DC | Perechi de independență și etichete T1-T5. Rulare JUnit separată și verificarea ramurilor în JaCoCo. | Diana și Mirela · rulează cele cinci teste și verifică separat cele patru perechi de independență din tabele. |
-| Ex. 5 · Construirea unui mutant echivalent de ordinul 1 | Schimbarea unui operator, demonstrație și comparație pe 99.006 intrări. | Diana și Mirela · verifică de ce nr rămâne nenegativ și de ce M1 păstrează rezultatul. |
-| Ex. 6 · Alegerea și verificarea a doi mutanți pentru același test | Testul 1789 și contraexemplul 99999. Verificare în rapoartele JUnit pentru original și copiile modificate. | Diana și Mirela · compară originalul, M2 și M3 pentru 1789 și 99999. |
-| Ex. 7 · Calcularea și explicarea scorurilor PIT și Major | Adaptarea scriptului Major pentru arhive locale, rularea instrumentelor și verificarea scorurilor din rapoartele pe mutant. | Diana și Mirela · recalculează scorurile din rapoartele PIT și Major și verifică tratamentul depășirilor de timp și al celor cinci echivalenți. |
-| Compararea rezolvării cu notițele de laborator și verificarea cerințelor de predare | Explicarea diferenței dintre cele două grafuri și pregătirea declarației de contribuție. | Diana și Mirela · confruntă documentația cu enunțul și confirmă repartizarea și procentele. |
-
-### Fișa de validare a rezultatelor AI · schiță
-
-Pentru fiecare utilizare din cele două tabele, inclusiv cele anterioare, completăm câte o înregistrare după verificare. La fiecare exercițiu precizăm ce a verificat fiecare. Dacă am păstrat o soluție integral, scriem „fără modificări”.
-
-> Pentru [exercițiul sau solicitarea], eu, [nume], am verificat [rezultatul AI] prin [calcul, rulare sau comparație]. Am obținut [rezultatul observat], pe care l-am comparat cu [specificația, tabelul sau raportul]. Am păstrat sau modificat [detalii]. Concluzia mea este [validat / de corectat, cu motiv].
+Am folosit asistentul și pentru redactarea exemplelor de testare funcțională, desenarea grafului de flux și explicarea circuitelor independente. La testarea prin mutații, asistentul a ajutat la construirea și verificarea mutanților și la interpretarea scorurilor PIT și Major. Verificările efectuate de asistent au inclus rularea testelor JUnit și compararea valorilor din tabele cu rapoartele generate.
 
 ## Declarația de contribuție
 
-Noi, **Ojoc Diana-Cristiana** și **Ruka Mirela**, declarăm că am lucrat împreună la fiecare dintre cele șapte exerciții ale proiectului.
-
-| Membră | Exerciții realizate în comun | Contribuție propusă la întregul proiect |
+| Membră | Exerciții la care a contribuit | Contribuție propusă |
 |---|---|---:|
-| Ojoc Diana-Cristiana | 1, 2, 3, 4, 5, 6 și 7 | 50% |
-| Ruka Mirela | 1, 2, 3, 4, 5, 6 și 7 | 50% |
-
-Procentele însumează 100% și rămân de confirmat de ambele membre înainte de predare.
+| Ojoc Diana-Cristiana | 1, 2, 3 și 4 | 50% |
+| Ruka Mirela | 4, 5, 6 și 7 | 50% |
