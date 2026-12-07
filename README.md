@@ -131,9 +131,9 @@ Am măsurat acoperirea cu JaCoCo. Am rulat separat cele trei profiluri Maven (`e
 
 ### Condiții individuale și decizii
 
-Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și rezultatul deciziei din care face parte. În tabele, 1 înseamnă adevărat, 0 fals și „–” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
+Pentru a explica ramurile acoperite, am urmărit valoarea fiecărei condiții și rezultatul deciziei din care face parte. În tabele, 1 înseamnă adevărat, 0 fals și „–” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
 
-În `calculeaza`, `n` este numărul de intrare, iar `sum` este suma cifrelor. Acestea sunt și primele două coloane din tabelele 2a–2c. La apelul `isPatratPerfect(sum)`, metoda auxiliară primește suma în parametrul său `n`. Prin urmare, C4 verifică pragul sumei.
+În `calculeaza`, `n` este numărul de intrare, iar `sum` este suma cifrelor. La apelul `isPatratPerfect(sum)`, metoda auxiliară primește suma în parametrul său `n`. Prin urmare, C4 verifică pragul sumei.
 
 | Metodă | Prima condiție | A doua condiție | Decizie |
 |---|---|---|---|
@@ -172,8 +172,6 @@ Pentru a explica ramurile acoperite, urmărim valoarea fiecărei condiții și r
 
 ### Rezultatele JaCoCo pe metode
 
-O instrucțiune este o operație din codul compilat Java. O linie de sursă este acoperită dacă se execută cel puțin o instrucțiune asociată ei.
-
 Rapoartele de mai jos indică **elemente acoperite / total**. Numărul de linii și de instrucțiuni acoperite este identic în cele trei rulări. Ultimele trei coloane arată ramurile acoperite separat de seturile de echivalență (1a), de frontieră (1b) și cauză–efect (1c). Semnul „–” indică absența ramurilor.
 
 | Metodă | Linii | Instrucțiuni | 1a | 1b | 1c |
@@ -182,7 +180,7 @@ Rapoartele de mai jos indică **elemente acoperite / total**. Numărul de linii 
 | `isPatratPerfect` | 7/7 | 43/43 | 7/8 | 8/8 | 7/8 |
 | Constructor implicit | 0/1 | 0/3 | – | – | – |
 
-**De ce apare constructorul implicit?** Clasa nu declară un constructor, așa că compilatorul Java generează unul fără parametri. Testele apelează metoda statică `PatratPerfect.calculeaza(n)` fără să creeze un obiect cu `new PatratPerfect()`. JaCoCo include totuși constructorul în totalul clasei. Îi atribuie o linie și trei instrucțiuni, toate neexecutate. Constructorul nu are ramuri.
+**De ce apare constructorul implicit:** Clasa nu declară un constructor, așa că compilatorul Java generează unul fără parametri. Testele apelează metoda statică `PatratPerfect.calculeaza(n)` fără să creeze un obiect cu `new PatratPerfect()`. JaCoCo include totuși constructorul în totalul clasei. Îi atribuie o linie și trei instrucțiuni, toate neexecutate. Constructorul nu are ramuri.
 
 ### Acoperirea ramurilor pe linii de cod
 
