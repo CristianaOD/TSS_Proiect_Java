@@ -170,32 +170,43 @@ Pentru a explica ramurile acoperite, am urmărit valoarea fiecărei condiții ș
 | 1899 | 27 | 1 | 1 | 1 | 0 | – | 0 |
 
 
-### Rezultatele JaCoCo pe metode
+### Tabelele generate de JaCoCo pentru clasa PatratPerfect
 
-Rapoartele de mai jos indică **elemente acoperite / total**. Numărul de linii și de instrucțiuni acoperite este identic în cele trei rulări. Ultimele trei coloane arată ramurile acoperite separat de seturile de echivalență (1a), de frontieră (1b) și cauză–efect (1c). Semnul „–” indică absența ramurilor.
+Fiecare captură reproduce tabelul HTML generat de JaCoCo pentru o singură rulare. În rândul **Total**, coloana **Missed Branches** arată câte ramuri au rămas neacoperite din totalul clasei, iar coloana **Cov.** imediat alăturată arată procentul de acoperire. JaCoCo afișează procente întregi. De exemplu, pentru 1a, `1 of 16` înseamnă o ramură neacoperită și 15 ramuri acoperite, adică 93,75%. Raportul HTML afișează 93%.
 
-| Metodă | Linii | Instrucțiuni | 1a | 1b | 1c |
-|---|---:|---:|---:|---:|---:|
-| `calculeaza` | 10/10 | 44/44 | 8/8 | 8/8 | 7/8 |
-| `isPatratPerfect` | 7/7 | 43/43 | 7/8 | 8/8 | 7/8 |
-| Constructor implicit | 0/1 | 0/3 | – | – | – |
+**1a · Clase de echivalență**
 
-**De ce apare constructorul implicit:** Clasa nu declară un constructor, așa că compilatorul Java generează unul fără parametri. Testele apelează metoda statică `PatratPerfect.calculeaza(n)` fără să creeze un obiect cu `new PatratPerfect()`. JaCoCo include totuși constructorul în totalul clasei. Îi atribuie o linie și trei instrucțiuni, toate neexecutate. Constructorul nu are ramuri.
+![Tabelul JaCoCo pentru clase de echivalență. O ramură neacoperită din 16.](docs/jacoco/echivalenta-tabel.png)
 
-### Acoperirea ramurilor pe linii de cod
+**1b · Valori de frontieră**
 
-În fiecare metodă, JaCoCo numără **8 ramuri**. Cele două comparații legate prin `&&` au câte două rezultate (adevărat sau fals), deci 4 ramuri. Bucla are 2 (continuare sau ieșire), iar celălalt `if` are 2. În total, cele două metode au **16 ramuri**.
+![Tabelul JaCoCo pentru valori de frontieră. Toate cele 16 ramuri sunt acoperite.](docs/jacoco/frontiera-tabel.png)
 
-Pe liniile 6, 7 și 11 din `isPatratPerfect`, `n` este suma cifrelor. Pe liniile 24, 27 și 32 din `calculeaza`, `n` este intrarea, `nr` este partea rămasă de prelucrat, iar `sum` este suma calculată.
+**1c · Graf cauză–efect**
 
-| Linie | Condiție evaluată | 1a | 1b | 1c |
-|---:|---|---:|---:|---:|
-| 6 | `i * i <= n` | 2/2 | 2/2 | 2/2 |
-| 7 | `i * i == n` | 2/2 | 2/2 | 2/2 |
-| 11 | `gasit == 1 && n >= 25` | 3/4 | 4/4 | 3/4 |
-| 24 | `n >= 1000 && n <= 99999` | 4/4 | 4/4 | 3/4 |
-| 27 | `nr > 0` | 2/2 | 2/2 | 2/2 |
-| 32 | `isPatratPerfect(sum)` | 2/2 | 2/2 | 2/2 |
+![Tabelul JaCoCo pentru graful cauză–efect. Două ramuri neacoperite din 16.](docs/jacoco/cauza-efect-tabel.png)
+
+Rândul `PatratPerfect()` corespunde constructorului implicit generat de compilator. Testele apelează direct metoda statică `PatratPerfect.calculeaza(n)`, astfel încât constructorul are 0% acoperire a instrucțiunilor. În coloana de acoperire a ramurilor apare `n/a`, deoarece constructorul are zero ramuri.
+
+### Cum se obțin cele 16 ramuri
+
+**Metoda `isPatratPerfect(Integer n)`** primește suma cifrelor în parametrul `n`.
+
+1. Linia 6, bucla `for (int i = 1; i * i <= n; i++)` — **2 ramuri**. Dacă `i * i <= n`, intrăm în corpul buclei. Când condiția devine falsă, ieșim din buclă.
+2. Linia 7, `if (i * i == n)` — **2 ramuri**. La egalitate executăm `gasit++`. În caz contrar trecem direct la incrementarea lui `i`.
+3. Linia 11, `if (gasit == 1 && n >= 25)` — **4 ramuri**. Comparația `gasit == 1` are două rezultate posibile. Când este adevărată, Java evaluează și `n >= 25`, care are la rândul ei două rezultate.
+
+**Subtotal pentru `isPatratPerfect` = 2 + 2 + 4 = 8 ramuri.**
+
+**Metoda `calculeaza(Integer n)`** primește numărul de intrare și calculează suma cifrelor în `sum`.
+
+1. Linia 24, `if (n >= 1000 && n <= 99999)` — **4 ramuri**. Comparația `n >= 1000` are două rezultate posibile. Dacă este adevărată, se evaluează și `n <= 99999`, tot cu două rezultate posibile.
+2. Linia 27, bucla `while (nr > 0)` — **2 ramuri**. Cât timp mai sunt cifre, executăm corpul buclei. Când `nr` ajunge la zero, ieșim din buclă.
+3. Linia 32, `if (isPatratPerfect(sum))` — **2 ramuri**. Pentru `true`, metoda întoarce `DA`. Pentru `false`, întoarce `NU`.
+
+**Subtotal pentru `calculeaza` = 4 + 2 + 2 = 8 ramuri.**
+
+**Total pentru clasă = 8** (`isPatratPerfect`) **+ 8** (`calculeaza`) **+ 0** (constructorul implicit) **= 16 ramuri.**
 
 ### Compararea și comentarea rezultatelor pentru clasa PatratPerfect
 
