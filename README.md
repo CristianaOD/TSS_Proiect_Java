@@ -319,7 +319,7 @@ Sa se gaseasca un set de teste care satisface criteriul modified condition/decis
 
 Fiecare decizie și fiecare condiție individuală trebuie să ia ambele valori de adevăr. Pentru a demonstra influența independentă a unei condiții, alegem două teste în care se schimbă atât valoarea ei, cât și rezultatul deciziei, iar celelalte condiții ale aceleiași decizii își păstrează valoarea logică.
 
-Păstrăm notația C1-C4 și D1-D2 de la exercițiul 2. În tabele, `true` înseamnă adevărat și `false` înseamnă fals. Asteriscul marchează valoarea dedusă din date pentru al doilea operand al lui `&&`. Java omite evaluarea lui când primul operand este fals.
+Păstrăm notația C1-C4 și D1-D2 de la exercițiul 2. În tabelele de execuție, `-` înseamnă că Java a omis evaluarea condiției. Pentru `A && B`, dacă A este `false`, decizia este deja `false`, indiferent de B. Pentru perechile MC/DC verificăm din datele de intrare și valoarea logică a condiției omise.
 
 ### 4a. Verificarea intervalului la nodul 11
 
@@ -333,7 +333,7 @@ Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 
 |---|---:|---:|---:|---:|
 | T3 | 1699 | true | true | true |
 | T2 | 100000 | true | false | false |
-| T1 | 999 | false | true\* | false |
+| T1 | 999 | false | - | false |
 
 - **C1, perechea T3-T1.** Ambele numere sunt cel mult 99999. Numai 999 este sub 1000, deci D1 trece de la true la false.
 - **C2, perechea T3-T2.** Ambele numere sunt cel puțin 1000. Numai 100000 depășește 99999, deci D1 trece de la true la false.
@@ -344,20 +344,22 @@ Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 
 
 În `isPatratPerfect`, parametrul `n` este suma S. Condițiile sunt C3 = `gasit == 1` (S este pătrat perfect) și C4 = `n >= 25` (S ≥ 25). Decizia D2 = C3 ∧ C4 stabilește rezultatul metodei auxiliare. T1 și T2 nu ajung la acest nod.
 
+Pentru a construi testele MC/DC, alegem mai întâi o sumă pentru care ambele condiții sunt adevărate, S = 25. Apoi schimbăm pe rând câte o proprietate. Cu S = 27 păstrăm pragul îndeplinit și schimbăm C3. Cu S = 1 păstrăm proprietatea de pătrat perfect și schimbăm C4. La final alegem numere valide ale căror cifre dau aceste sume.
+
 #### Criterii de acoperire pentru D2
 
 1. **Instrucțiuni.** Executăm ambele instrucțiuni de întoarcere. T3 ajunge la `return true`, iar T4 la `return false`.
 2. **Decizie.** Cerem ca D2 să ia ambele valori. T3 și T4 sunt suficiente, deși în ambele C3 este adevărată.
 3. **Condiții.** Fiecare condiție trebuie evaluată atât ca adevărată, cât și ca falsă. Pentru C3 folosim T3 și T5. Pentru C4 folosim T3 și T4.
 4. **Decizie și condiții.** Verificăm împreună ambele valori ale lui D2 și ale fiecărei condiții. T3, T4 și T5 îndeplinesc aceste cerințe.
-5. **Condiții multiple.** Enumerăm toate combinațiile logice posibile. Pentru D2 există patru. Tabelul arată și ce operand omite Java.
+5. **Condiții multiple.** Enumerăm toate cele patru combinații logice. Coloana „C4 din sumă” arată valoarea comparației S ≥ 25, iar „C4 la execuție” arată dacă Java a evaluat-o și ce rezultat a obținut.
 
-| D2 | C3 | C4 | Intrare | S |
-|---|---|---|---:|---:|
-| true | true | true | 1699 | 25 |
-| false | true | false | 1000 | 1 |
-| false | false | true\* | 1899 | 27 |
-| false | false | false\* | 1001 | 2 |
+| Intrare | S | C3 | C4 din sumă | C4 la execuție | D2 |
+|---:|---:|---|---|---|---|
+| 1699 | 25 | true | true | true | true |
+| 1000 | 1 | true | false | false | false |
+| 1899 | 27 | false | true | - | false |
+| 1001 | 2 | false | false | - | false |
 
 **6. Acoperire modificată a condițiilor și deciziei (MC/DC).** Pornim de la (true, true). Schimbăm pe rând câte o condiție și verificăm că D2 devine falsă. Din (false, false), schimbarea unei singure condiții lasă D2 falsă. De aceea, 1001 ilustrează a patra combinație și rămâne în afara setului MC/DC.
 
@@ -365,7 +367,7 @@ Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 
 |---|---:|---:|---:|---:|---:|
 | T3 | 1699 | 25 | true | true | true |
 | T4 | 1000 | 1 | true | false | false |
-| T5 | 1899 | 27 | false | true\* | false |
+| T5 | 1899 | 27 | false | - | false |
 
 - **C3, perechea T3-T5.** Ambele sume sunt cel puțin 25. Suma 25 este 5², iar 27 este între 5² și 6². D2 trece de la true la false.
 - **C4, perechea T3-T4.** Ambele sume sunt pătrate perfecte (5² și 1²). Numai 1 este sub prag. D2 trece de la true la false.
