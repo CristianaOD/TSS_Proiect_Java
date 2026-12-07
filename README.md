@@ -49,8 +49,8 @@ Partiționarea în clase de echivalență grupează intrările pentru care se ap
 |---|---:|---:|---|
 | C₁ | 1789 | 25 | DA |
 | C₂ | 1233 | 9 | NU |
-| C₃ | 27 | – | Numarul nu este valid |
-| C₄ | 102000 | – | Numarul nu este valid |
+| C₃ | 27 | - | Numarul nu este valid |
+| C₄ | 102000 | - | Numarul nu este valid |
 
 **Exemplu cu ieșirea DA.** Pentru 1789, suma este 1 + 7 + 8 + 9 = 25 = 5². Pragul de 25 este inclus.
 
@@ -69,15 +69,15 @@ Frontieră: pentru fiecare limită inclusă alegem și vecinul ei din afara inte
 
 | Alegere | n | S | Ieșire |
 |---|---:|---:|---|
-| Imediat sub minim | 999 | – | Numarul nu este valid |
+| Imediat sub minim | 999 | - | Numarul nu este valid |
 | Minim | 1000 | 1 | NU |
 | Maxim | 99999 | 45 | NU |
-| Imediat peste maxim | 100000 | – | Numarul nu este valid |
+| Imediat peste maxim | 100000 | - | Numarul nu este valid |
 | Pragul sumei | 1699 | 25 | DA |
 
-### 1c. [Graf cauză–efect](src/test/java/tss/CauzaEfectTest.java)
+### 1c. [Graf cauză-efect](src/test/java/tss/CauzaEfectTest.java)
 
-Graful cauză–efect leagă condițiile de intrare (cauzele) de rezultatele posibile (efectele). Din aceste legături construim un tabel de decizie și alegem o intrare pentru fiecare regulă.
+Graful cauză-efect leagă condițiile de intrare (cauzele) de rezultatele posibile (efectele). Din aceste legături construim un tabel de decizie și alegem o intrare pentru fiecare regulă.
 
 #### Cauze
 
@@ -131,7 +131,7 @@ Am măsurat acoperirea cu JaCoCo. Am rulat separat cele trei profiluri Maven (`e
 
 ### Condiții individuale și decizii
 
-Pentru a explica ramurile acoperite, am urmărit valoarea fiecărei condiții și rezultatul deciziei din care face parte. În tabele, 1 înseamnă adevărat, 0 fals și „–” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
+Pentru a explica ramurile acoperite, am urmărit valoarea fiecărei condiții și rezultatul deciziei din care face parte. În tabele, 1 înseamnă adevărat, 0 fals și „-” neevaluat. La operatorul `&&`, dacă prima condiție este falsă, a doua nu se evaluează.
 
 În `calculeaza`, `n` este numărul de intrare, iar `sum` este suma cifrelor. La apelul `isPatratPerfect(sum)`, metoda auxiliară primește suma în parametrul său `n`. Prin urmare, C4 verifică pragul sumei.
 
@@ -146,28 +146,28 @@ Pentru a explica ramurile acoperite, am urmărit valoarea fiecărei condiții ș
 |---:|---:|---|---|---|---|---|---|
 | 1789 | 25 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 1233 | 9 | 1 | 1 | 1 | 1 | 0 | 0 |
-| 27 | – | 0 | – | 0 | – | – | – |
-| 102000 | – | 1 | 0 | 0 | – | – | – |
+| 27 | - | 0 | - | 0 | - | - | - |
+| 102000 | - | 1 | 0 | 0 | - | - | - |
 
 
 ### 2b. Valori de frontieră
 
 | `n` | `sum` | C1 | C2 | D1 | C3 | C4 | D2 |
 |---:|---:|---|---|---|---|---|---|
-| 999 | – | 0 | – | 0 | – | – | – |
+| 999 | - | 0 | - | 0 | - | - | - |
 | 1000 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |
-| 99999 | 45 | 1 | 1 | 1 | 0 | – | 0 |
-| 100000 | – | 1 | 0 | 0 | – | – | – |
+| 99999 | 45 | 1 | 1 | 1 | 0 | - | 0 |
+| 100000 | - | 1 | 0 | 0 | - | - | - |
 | 1699 | 25 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 
-### 2c. Graf cauză–efect
+### 2c. Graf cauză-efect
 
 | `n` | `sum` | C1 | C2 | D1 | C3 | C4 | D2 |
 |---:|---:|---|---|---|---|---|---|
-| 43 | – | 0 | – | 0 | – | – | – |
+| 43 | - | 0 | - | 0 | - | - | - |
 | 9999 | 36 | 1 | 1 | 1 | 1 | 1 | 1 |
-| 1899 | 27 | 1 | 1 | 1 | 0 | – | 0 |
+| 1899 | 27 | 1 | 1 | 1 | 0 | - | 0 |
 
 
 ### Tabelele generate de JaCoCo pentru clasa PatratPerfect
@@ -182,39 +182,31 @@ Fiecare captură reproduce tabelul generat de JaCoCo pentru o singură rulare. �
 
 ![Tabelul JaCoCo pentru valori de frontieră. Toate cele 16 ramuri sunt acoperite.](docs/jacoco/frontiera-tabel.png)
 
-**1c · Graf cauză–efect**
+**1c · Graf cauză-efect**
 
-![Tabelul JaCoCo pentru graful cauză–efect. Două ramuri neacoperite din 16.](docs/jacoco/cauza-efect-tabel.png)
+![Tabelul JaCoCo pentru graful cauză-efect. Două ramuri neacoperite din 16.](docs/jacoco/cauza-efect-tabel.png)
 
 Rândul `PatratPerfect()` corespunde constructorului implicit generat de compilator. Testele apelează direct metoda statică `PatratPerfect.calculeaza(n)`, astfel încât constructorul are 0% acoperire a instrucțiunilor. În coloana de acoperire a ramurilor apare `n/a`, deoarece constructorul are zero ramuri.
 
 ### Cum se obțin cele 16 ramuri
 
-**Metoda `isPatratPerfect(Integer n)`** primește suma cifrelor în parametrul `n`.
+| Metodă | Ramuri |
+|---|---:|
+| `isPatratPerfect(Integer n)` | 8 |
+| `calculeaza(Integer n)` | 8 |
+| **Total** | **16** |
 
-1. Linia 6, bucla `for (int i = 1; i * i <= n; i++)` — **2 ramuri**. Dacă `i * i <= n`, intrăm în corpul buclei. Când condiția devine falsă, ieșim din buclă.
-2. Linia 7, `if (i * i == n)` — **2 ramuri**. La egalitate executăm `gasit++`. În caz contrar trecem direct la incrementarea lui `i`.
-3. Linia 11, `if (gasit == 1 && n >= 25)` — **4 ramuri**. Comparația `gasit == 1` are două rezultate posibile. Când este adevărată, Java evaluează și `n >= 25`, care are la rândul ei două rezultate.
-
-**Subtotal pentru `isPatratPerfect` = 2 + 2 + 4 = 8 ramuri.**
-
-**Metoda `calculeaza(Integer n)`** primește numărul de intrare și calculează suma cifrelor în `sum`.
-
-1. Linia 24, `if (n >= 1000 && n <= 99999)` — **4 ramuri**. Comparația `n >= 1000` are două rezultate posibile. Dacă este adevărată, se evaluează și `n <= 99999`, tot cu două rezultate posibile.
-2. Linia 27, bucla `while (nr > 0)` — **2 ramuri**. Cât timp mai sunt cifre, executăm corpul buclei. Când `nr` ajunge la zero, ieșim din buclă.
-3. Linia 32, `if (isPatratPerfect(sum))` — **2 ramuri**. Pentru `true`, metoda întoarce `DA`. Pentru `false`, întoarce `NU`.
-
-**Subtotal pentru `calculeaza` = 4 + 2 + 2 = 8 ramuri.**
-
-**Total pentru clasă = 8** (`isPatratPerfect`) **+ 8** (`calculeaza`) **+ 0** (constructorul implicit) **= 16 ramuri.**
+În fiecare metodă, bucla are 2 ramuri, condiția simplă din `if` are 2, iar cele două comparații legate prin `&&` au câte 2. Constructorul implicit are 0 ramuri.
 
 ### Compararea și comentarea rezultatelor pentru clasa PatratPerfect
+
+Am alcătuit acest tabel din datele celor trei rulări JaCoCo. Fiecare celulă arată câte elemente au fost acoperite din total și procentul corespunzător, rotunjit la cel mult două zecimale.
 
 | Set | Linii | Instrucțiuni | Ramuri |
 |---|---:|---:|---:|
 | Clase de echivalență | 17/18 (94,44%) | 87/90 (96,67%) | 15/16 (93,75%) |
 | Valori de frontieră | 17/18 (94,44%) | 87/90 (96,67%) | 16/16 (100%) |
-| Graf cauză–efect | 17/18 (94,44%) | 87/90 (96,67%) | 14/16 (87,50%) |
+| Graf cauză-efect | 17/18 (94,44%) | 87/90 (96,67%) | 14/16 (87,50%) |
 
 **Linii și instrucțiuni.** Cele trei seturi au aceeași acoperire. În cele două metode fiecare set execută 17/17 linii și 87/87 instrucțiuni. Diferența față de totalul clasei provine integral din constructorul implicit.
 
@@ -290,7 +282,7 @@ Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))
 
 Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux G cu pașii grupați.
 
-- Începem la 11, prima decizie după intrarea 10. Grupăm pașii consecutivi 12–13, 15–17 și 1–2.
+- Începem la 11, prima decizie după intrarea 10. Grupăm pașii consecutivi 12-13, 15-17 și 1-2.
 - La întoarcere, decizia de la 7 determină deja răspunsul. Grupăm 8 → 18 → 19 în blocul **DA (8, 19)** și 9 → 18 → 20 în blocul **NU (9, 20)**. Astfel, în G nu numărăm încă o bifurcație la 18.
 
 Fiecare bloc dintre paranteze reprezintă un singur nod. Inventarul complet al grafului G cuprinde atât aceste blocuri, cât și pașii păstrați individual.
@@ -298,7 +290,7 @@ Fiecare bloc dintre paranteze reprezintă un singur nod. Inventarul complet al g
 | Tip de nod | Nodurile din G | Număr de noduri | Arce care pleacă din fiecare |
 |---|---|---:|---:|
 | Decizie | 11, 14, 3, 4, 7 | 5 | 2 |
-| Pas cu o singură continuare | (12–13), (15–17), (1–2), 5, 6, (8, 19), (9, 20), 21 | 8 | 1 |
+| Pas cu o singură continuare | (12-13), (15-17), (1-2), 5, 6, (8, 19), (9, 20), 21 | 8 | 1 |
 | Ieșire | 22 | 1 | 0 |
 
 În total, G are **5 + 8 + 1 = 14 noduri** și **5 × 2 + 8 × 1 + 1 × 0 = 18 arce**.
@@ -316,11 +308,11 @@ Parantezele delimitează pașii grupați într-un singur nod. Blocul (8, 19) pro
 | Circuit | Succesiunea nodurilor |
 |---|---|
 | c1 | 11 → 21 → 22 → 11 |
-| c2 | 14 → (15–17) → 14 |
+| c2 | 14 → (15-17) → 14 |
 | c3 | 3 → 4 → 6 → 3 |
 | c4 | 3 → 4 → 5 → 6 → 3 |
-| c5 | 11 → (12–13) → 14 → (1–2) → 3 → 7 → (8, 19) → 22 → 11 |
-| c6 | 11 → (12–13) → 14 → (1–2) → 3 → 7 → (9, 20) → 22 → 11 |
+| c5 | 11 → (12-13) → 14 → (1-2) → 3 → 7 → (8, 19) → 22 → 11 |
+| c6 | 11 → (12-13) → 14 → (1-2) → 3 → 7 → (9, 20) → 22 → 11 |
 
 **Independență.** La nodurile 11, 14, 4 și 7, fiecare circuit din tabel parcurge cel puțin un arc pe care nu îl parcurge niciunul dintre celelalte cinci. Prin urmare, niciun circuit nu poate fi obținut prin combinarea celorlalte.
 
@@ -334,7 +326,7 @@ Să se găsească un set de teste care satisface criteriul *Modified Condition/D
 
 Fiecare decizie și fiecare condiție individuală trebuie să ia ambele valori de adevăr. Pentru a demonstra influența independentă a unei condiții, alegem două teste în care se schimbă atât valoarea ei, cât și rezultatul deciziei, iar celelalte condiții ale aceleiași decizii își păstrează valoarea logică.
 
-Păstrăm notația C1–C4 și D1–D2 de la exercițiul 2. În tabele, `true` înseamnă adevărat și `false` înseamnă fals. Asteriscul marchează valoarea dedusă din date pentru al doilea operand al lui `&&`. Java omite evaluarea lui când primul operand este fals.
+Păstrăm notația C1-C4 și D1-D2 de la exercițiul 2. În tabele, `true` înseamnă adevărat și `false` înseamnă fals. Asteriscul marchează valoarea dedusă din date pentru al doilea operand al lui `&&`. Java omite evaluarea lui când primul operand este fals.
 
 ### 4a · Verificarea intervalului la nodul 11
 
@@ -350,8 +342,8 @@ Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 
 | T2 | 100000 | true | false | false |
 | T1 | 999 | false | true\* | false |
 
-- **C1, perechea T3–T1.** Ambele numere sunt cel mult 99999. Numai 999 este sub 1000, deci D1 trece de la true la false.
-- **C2, perechea T3–T2.** Ambele numere sunt cel puțin 1000. Numai 100000 depășește 99999, deci D1 trece de la true la false.
+- **C1, perechea T3-T1.** Ambele numere sunt cel mult 99999. Numai 999 este sub 1000, deci D1 trece de la true la false.
+- **C2, perechea T3-T2.** Ambele numere sunt cel puțin 1000. Numai 100000 depășește 99999, deci D1 trece de la true la false.
 
 ### 4b · Verificarea sumei la nodul 7
 
@@ -382,8 +374,8 @@ Combinația (false, false) este imposibilă. Un număr nu poate fi simultan sub 
 | T4 | 1000 | 1 | true | false | false |
 | T5 | 1899 | 27 | false | true\* | false |
 
-- **C3, perechea T3–T5.** Ambele sume sunt cel puțin 25. Suma 25 este 5², iar 27 este între 5² și 6². D2 trece de la true la false.
-- **C4, perechea T3–T4.** Ambele sume sunt pătrate perfecte (5² și 1²). Numai 1 este sub prag. D2 trece de la true la false.
+- **C3, perechea T3-T5.** Ambele sume sunt cel puțin 25. Suma 25 este 5², iar 27 este între 5² și 6². D2 trece de la true la false.
+- **C4, perechea T3-T4.** Ambele sume sunt pătrate perfecte (5² și 1²). Numai 1 este sub prag. D2 trece de la true la false.
 
 ### 4c · Deciziile cu o singură condiție
 
@@ -527,7 +519,7 @@ Rapoartele HTML și XML se găsesc în `target/pit-reports/<profil>/`.
 |---|---:|---:|---:|---:|---:|
 | Clase de echivalență | 24 | 21 | 1 | 2 | 22/24 (91,67%) |
 | Valori de frontieră | 24 | 23 | 1 | 0 | 24/24 (100%) |
-| Graf cauză–efect | 24 | 20 | 1 | 3 | 21/24 (87,50%) |
+| Graf cauză-efect | 24 | 20 | 1 | 3 | 21/24 (87,50%) |
 | Testarea funcțională cumulată | 24 | 23 | 1 | 0 | 24/24 (100%) |
 | MC/DC | 24 | 22 | 1 | 1 | 23/24 (95,83%) |
 
@@ -545,13 +537,13 @@ Scorul brut este numărul mutanților detectați împărțit la numărul mutanț
 |---|---:|---:|---:|
 | Clase de echivalență | 22/24 (91,67%) | 39/52 (75,00%) | 39/47 (82,98%) |
 | Valori de frontieră | 24/24 (100,00%) | 45/52 (86,54%) | 45/47 (95,74%) |
-| Graf cauză–efect | 21/24 (87,50%) | 39/52 (75,00%) | 39/47 (82,98%) |
+| Graf cauză-efect | 21/24 (87,50%) | 39/52 (75,00%) | 39/47 (82,98%) |
 | Punctul 1 reunit | 24/24 (100,00%) | 46/52 (88,46%) | 46/47 (97,87%) |
 | Punctul 4 MC/DC | 23/24 (95,83%) | 44/52 (84,62%) | 44/47 (93,62%) |
 
 ### 7d · Influența operatorilor și a testelor
 
-PIT a generat 24 de mutanți asupra bytecode-ului, inclusiv deplasarea granițelor condițiilor, negarea condițiilor, înlocuirea operațiilor aritmetice și înlocuirea valorilor de retur. Major a generat 52 de mutanți asupra sursei prin înlocuirea operatorilor aritmetici (AOR, 20), logici (COR, 10) și relaționali (ROR, 19), precum și ștergerea unor instrucțiuni (STD, 3). De exemplu, mutantul Major 18 (ROR) înlocuiește `n >= 25` cu `n == 25`. Din seturile rulate, numai cel derivat din graful cauză–efect îl detectează prin `9999`, a cărui sumă este 36. Acest mutant nu apare în configurația PIT rulată. [Documentația Major](https://mutation-testing.org/docs.html)
+PIT a generat 24 de mutanți asupra bytecode-ului, inclusiv deplasarea granițelor condițiilor, negarea condițiilor, înlocuirea operațiilor aritmetice și înlocuirea valorilor de retur. Major a generat 52 de mutanți asupra sursei prin înlocuirea operatorilor aritmetici (AOR, 20), logici (COR, 10) și relaționali (ROR, 19), precum și ștergerea unor instrucțiuni (STD, 3). De exemplu, mutantul Major 18 (ROR) înlocuiește `n >= 25` cu `n == 25`. Din seturile rulate, numai cel derivat din graful cauză-efect îl detectează prin `9999`, a cărui sumă este 36. Acest mutant nu apare în configurația PIT rulată. [Documentația Major](https://mutation-testing.org/docs.html)
 
 Cinci mutanți Major care au supraviețuit tuturor seturilor sunt echivalenți față de metoda testată:
 
@@ -604,10 +596,10 @@ Tabelul consemnează solicitările și verificările efectuate de asistent în a
 
 | Scop și solicitare | Rezultat și verificare efectuată de asistent | Verificare propusă pentru echipă |
 |---|---|---|
-| Evaluarea temei pentru doi membri și adaptarea exercițiului 1 | Specificație, tabele și graf cauză–efect. Cele 12 cazuri funcționale existente au trecut în JUnit. | Diana și Mirela · compară cele 12 rezultate cu sumele calculate manual și cu regulile din tabelul de decizie. |
+| Evaluarea temei pentru doi membri și adaptarea exercițiului 1 | Specificație, tabele și graf cauză-efect. Cele 12 cazuri funcționale existente au trecut în JUnit. | Diana și Mirela · compară cele 12 rezultate cu sumele calculate manual și cu regulile din tabelul de decizie. |
 | Ex. 2 · Compararea acoperirii pentru cele trei seturi | Rulări separate și verificarea contoarelor JaCoCo din rapoartele XML. | Diana și Mirela · rulează cele trei profiluri separat și compară ramurile acoperite cu 15/16, 16/16 și 14/16. |
 | Ex. 3 · Desenarea grafului și revenirea la eticheta unică 18, la cererea utilizatoarei | Desen SVG și PNG, calcul și șase circuite în graful grupat. Verificare prin cod a acoperirii arcelor și a unui arc nou pentru fiecare circuit. | Diana și Mirela · urmărește pasul 18, renumără nodurile și arcele din graful grupat și verifică baza de șase circuite. |
-| Ex. 4 · Demonstrarea MC/DC | Perechi de independență și etichete T1–T5. Rulare JUnit separată și verificarea ramurilor în JaCoCo. | Diana și Mirela · rulează cele cinci teste și verifică separat cele patru perechi de independență din tabele. |
+| Ex. 4 · Demonstrarea MC/DC | Perechi de independență și etichete T1-T5. Rulare JUnit separată și verificarea ramurilor în JaCoCo. | Diana și Mirela · rulează cele cinci teste și verifică separat cele patru perechi de independență din tabele. |
 | Ex. 5 · Construirea unui mutant echivalent de ordinul 1 | Schimbarea unui operator, demonstrație și comparație pe 99.006 intrări. | Diana și Mirela · verifică de ce nr rămâne nenegativ și de ce M1 păstrează rezultatul. |
 | Ex. 6 · Alegerea și verificarea a doi mutanți pentru același test | Testul 1789 și contraexemplul 99999. Verificare în rapoartele JUnit pentru original și copiile modificate. | Diana și Mirela · compară originalul, M2 și M3 pentru 1789 și 99999. |
 | Ex. 7 · Calcularea și explicarea scorurilor PIT și Major | Adaptarea scriptului Major pentru arhive locale, rularea instrumentelor și verificarea scorurilor din rapoartele pe mutant. | Diana și Mirela · recalculează scorurile din rapoartele PIT și Major și verifică tratamentul depășirilor de timp și al celor cinci echivalenți. |
