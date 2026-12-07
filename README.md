@@ -282,7 +282,6 @@ Pornim la 10. Pasul **18** reprezintă instrucțiunea `if (isPatratPerfect(sum))
 Desenul de la 3a arată pașii individuali. Pentru calcul folosim graful de flux G cu pașii grupați.
 
 - Începem la 11, prima decizie după intrarea 10. Grupăm pașii consecutivi 12–13, 15–17 și 1–2.
-- La apel, traseul 14 → 18 → 1–2 devine arcul 14 → 1–2.
 - La întoarcere, decizia de la 7 determină deja răspunsul. Grupăm 8 → 18 → 19 în blocul **DA (8, 19)** și 9 → 18 → 20 în blocul **NU (9, 20)**. Astfel, în G nu numărăm încă o bifurcație la 18.
 
 Fiecare bloc dintre paranteze reprezintă un singur nod. Inventarul complet al grafului G cuprinde atât aceste blocuri, cât și pașii păstrați individual.
