@@ -172,7 +172,7 @@ Pentru a explica ramurile acoperite, am urmărit valoarea fiecărei condiții ș
 
 ### Tabelele generate de JaCoCo pentru clasa PatratPerfect
 
-Fiecare captură reproduce tabelul HTML generat de JaCoCo pentru o singură rulare. În rândul **Total**, coloana **Missed Branches** arată câte ramuri au rămas neacoperite din totalul clasei, iar coloana **Cov.** imediat alăturată arată procentul de acoperire. JaCoCo afișează procente întregi. De exemplu, pentru 1a, `1 of 16` înseamnă o ramură neacoperită și 15 ramuri acoperite, adică 93,75%. Raportul HTML afișează 93%.
+Fiecare captură reproduce tabelul generat de JaCoCo pentru o singură rulare. În rândul **Total**, coloana **Missed Branches** arată câte ramuri au rămas neacoperite din totalul clasei, iar coloana **Cov.** arată procentul de acoperire.
 
 **1a · Clase de echivalență**
 
