@@ -208,12 +208,12 @@ Am alcătuit acest tabel din datele celor trei rulări JaCoCo. Fiecare celulă a
 | Valori de frontieră | 17/18 (94,44%) | 87/90 (96,67%) | 16/16 (100%) |
 | Graf cauză-efect | 17/18 (94,44%) | 87/90 (96,67%) | 14/16 (87,50%) |
 
-**Linii și instrucțiuni.** Cele trei seturi au aceeași acoperire. În cele două metode fiecare set execută 17/17 linii și 87/87 instrucțiuni. Diferența față de totalul clasei provine integral din constructorul implicit.
+**Linii și instrucțiuni.** Fiecare set execută 17/17 linii și 87/87 instrucțiuni în cele două metode. Compilatorul asociază constructorul implicit cu linia 3 (`public class PatratPerfect {`). Cele trei instrucțiuni de bytecode ale constructorului sunt `aload_0` (încarcă referința `this`), `invokespecial` (apelează constructorul clasei `Object`) și `return` (încheie constructorul). Astfel se explică totalurile pe clasă de 17/18 linii și 87/90 instrucțiuni acoperite.
 
 **Ramuri.** Toate seturile produc ambele rezultate pentru D1 și D2, dar diferă prin motivele pentru care o decizie devine falsă.
 
 - **1a · 15/16.** Ambele sume testate sunt pătrate perfecte. Lipsește ramura în care `gasit == 1` este falsă.
-- **1b · 16/16.** Testăm ambele limite din exterior și trei sume diferite pentru intrările valide. Suma 1 este pătrat perfect sub prag, 45 nu este pătrat perfect, iar 25 îndeplinește ambele condiții.
+- **1b · 16/16.** Testăm ambele limite din exterior. Pentru intrările valide, suma 1 este pătrat perfect sub prag (`NU`), suma 45 este peste prag și se află între 6² și 7² (`NU`), iar suma 25 = 5² este exact la pragul inclus (`DA`).
 - **1c · 14/16.** Obținem toate cele trei ieșiri, dar lipsesc un număr peste 99999 și o sumă care este pătrat perfect sub 25.
 
 Dintre seturile alese, **doar 1b acoperă toate ramurile**. Executarea tuturor liniilor celor două metode și obținerea tuturor ieșirilor nu garantează parcurgerea fiecărei ramuri.
